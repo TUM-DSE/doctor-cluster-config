@@ -491,7 +491,7 @@ def deploy_local(c: Any, kexec: bool = False) -> None:
     Deploy NixOS configuration on the same machine. The NixOS configuration is
     selected based on the hostname. Pass --kexec to reboot via kexec after deployment.
     """
-    c.run("""sudo nixos-rebuild switch --flake .#""")
+    c.run("""sudo nixos-rebuild switch --option extra-sandbox-paths /var/cache/ccache --flake .#""")
     if kexec:
         c.run("sudo systemctl disable --now --runtime auto-upgrade.timer")
         result = c.run("loginctl list-sessions -j", hide=True)
