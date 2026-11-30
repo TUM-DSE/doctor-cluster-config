@@ -45,6 +45,10 @@ let
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM9iLGmi0efAp3bbx8epXkmdxf7msqJQqrhywZWiJYcI petersonyuhala@gmail.com"
   ];
 
+  christophKeys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFEIZp8nwG+V6wXjG4zKfVVOnV1A+L+r6duEt9yeLSU7 christoph.britsch@tum.de"
+  ];
+
   sebastianroggKeys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO7bi9+G3iAqkye5M4wL5qi4A+BoToLd1kmoAka4EEBe sebastianrogg-defer"
   ];
@@ -226,6 +230,20 @@ in
       ];
       openssh.authorizedKeys.keys = pyuhalaKeys;
       expires = "2027-12-31";
+    };
+
+    # Christoph Britsch, GR student working w/ Nicolo and Julian (can be removed after June 2027)
+    christoph = {
+      isNormalUser = true;
+      home = "/home/christoph";
+      inherit extraGroups;
+      shell = "/run/current-system/sw/bin/bash";
+      uid = 2117;
+      allowedHosts = [
+        "xavier"
+      ];
+      openssh.authorizedKeys.keys = christophKeys;
+      expires = "2027-06-30";
     };
 
     # Sebastian Rogg, BSc thesis w/ Peter W. (can be removed after Mai 2027)
