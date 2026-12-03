@@ -349,7 +349,7 @@ A graph of how the servers are connected right now can be found [here](./hosts/g
 Physical position of each server in our racks. For per-host expansion cards see
 [expansion_cards.md](./expansion_cards.md).
 
-> **Last visually verified:** 2026-07-30 
+> **Last visually verified:** 2026-12-03 (polly added above steve)
 
 ## Room view — all racks
 
@@ -372,8 +372,8 @@ Physical position of each server in our racks. For per-host expansion cards see
 │               │   │    │   │    │   │    │   │               │   │ christina (S) │
 │               │   │    │   │    │   │    │   │               │   ├───────────────┤
 │               │   │    │   │    │   │    │   │               │   │    adelaide   │
-│               │   │    │   │    │   │    │   │               │   ├───────────────┤
-│               │   │    │   │    │   │    │   │               │   │    wilfred    │
+├───────────────┤   │    │   │    │   │    │   │               │   ├───────────────┤
+│   polly (G)   │   │    │   │    │   │    │   │               │   │    wilfred    │
 ├───────────────┤   │    │   │    │   │    │   │               │   ├───────────────┤
 │   steve (G)   │   │    │   │    │   │    │   │               │   │     river     │
 ├───────────────┤   │    │   │    │   │    │   │               │   ├───────────────┤
