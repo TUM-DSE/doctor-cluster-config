@@ -25,14 +25,14 @@ Intel FPGAs (Arria/Stratix/Agilex) — toolchain and usage notes: [intel-fpgas.m
         - MAC1: 00:0A:35:06:AE:13
     - hinoki
         - MAC: 
-    - momiji
+    - office 01.07.060 (workstation; moved from momiji 2026-11)
         - MAC: 00:0A:35:0E:70:60 
 - 4x AMD/Xilinx Alveo U280 FPGA (high profile, dual slot)
     - momiji
         - MAC1: 00:0A:35:0C:EF:30 (momiji-adric10)
         - MAC2: 00:0A:35:0C:EF:31
-    - clara
-        - MAC1: 00:0A:35:0E:24:F2 (clara-adric11)
+    - office 01.07.060 (workstation; moved from clara 2026-12, off the adric switch)
+        - MAC1: 00:0A:35:0E:24:F2 (was clara-adric11)
         - MAC2: 00:0A:35:0E:24:F3
     - rose
         - MAC1: 00:0A:35:0E:24:E6 (clara-adric9)
@@ -49,7 +49,7 @@ Intel FPGAs (Arria/Stratix/Agilex) — toolchain and usage notes: [intel-fpgas.m
         - MAC2: 00:0A:35:26:07:41
         - MAC3: 00:0A:35:26:07:42
         - MAC4: 00:0A:35:26:07:43 (rose-clara)
-    - amy (Serial XFL1A3A2MN3U, AMC 2.4.0; moved from clara 2026-10, BDF reassigned on amy)
+    - amy (Serial XFL1A3A2MN3U, AMC 2.4.0; moved from clara 2026-10, BDF reassigned on amy; P1 cabled direct to jamie ConnectX-7 P2 (60:5e:65:c6:79:ed), no switch)
         - MAC1: 00:0A:35:26:32:E0
         - MAC2: 00:0A:35:26:32:E1
         - MAC3: 00:0A:35:26:32:E2
@@ -99,9 +99,9 @@ Intel FPGAs (Arria/Stratix/Agilex) — toolchain and usage notes: [intel-fpgas.m
     - 1x ryan: (boot)
     - 1x adelaide: (experiments)
 - 2x Mellanox ConnectX-7 200G NIC:
-    - jamie: dual port. (not connected)
+    - jamie: dual port. (none, jamie-amy)
         - MAC1: 60:5e:65:c6:79:ec
-        - MAC2: 60:5e:65:c6:79:ed
+        - MAC2: 60:5e:65:c6:79:ed (ens3f1np1, PCI 0000:64:00.1) — direct cable to amy V80 P1, no switch
     - ian: dual port (ian-river)
         - MAC1: 60:5e:65:c6:3c:7c
         - MAC2: 60:5e:65:c6:3c:7d

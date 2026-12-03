@@ -200,12 +200,15 @@ while IFS= read -r line; do
     # Check driver binding
     fpga_driver=$(basename "$(readlink -f /sys/bus/pci/devices/0000:${pci_addr}/driver 2>/dev/null)" 2>/dev/null)
 
+    # The `driver` label carries the actual bound kernel module (e.g. loom_coyote,
+    # coyote_driver, vfio-pci). "bound" only means *some* driver is attached, so the
+    # name is what tells you whether it's a usable FPGA driver or e.g. vfio-pci/stub.
     if driver_crashed "$pci_addr" "$fpga_driver"; then
-        echo "server_fpga_driver_status{fpga=\"$fpga_name\",pci=\"$pci_addr\"} 2" >> "$TMP_FILE"
+        echo "server_fpga_driver_status{fpga=\"$fpga_name\",pci=\"$pci_addr\",driver=\"$fpga_driver\"} 2" >> "$TMP_FILE"
     elif [ -n "$fpga_driver" ] && [ "$fpga_driver" != "driver" ]; then
-        echo "server_fpga_driver_status{fpga=\"$fpga_name\",pci=\"$pci_addr\"} 1" >> "$TMP_FILE"
+        echo "server_fpga_driver_status{fpga=\"$fpga_name\",pci=\"$pci_addr\",driver=\"$fpga_driver\"} 1" >> "$TMP_FILE"
     else
-        echo "server_fpga_driver_status{fpga=\"$fpga_name\",pci=\"$pci_addr\"} 0" >> "$TMP_FILE"
+        echo "server_fpga_driver_status{fpga=\"$fpga_name\",pci=\"$pci_addr\",driver=\"none\"} 0" >> "$TMP_FILE"
     fi
 done < <(lspci 2>/dev/null | grep -i "xilinx\|903f\|5004\|5005\|50b4\|b03f\|500c\|500d")
 
