@@ -132,6 +132,11 @@ in
         ipv4 = "131.159.102.38";
         ipv6 = "2a09:80c0:102::38";
       };
+      # ssh jumphost, nspawn container on dosvm3.cit.tum.de
+      login = {
+        ipv4 = "131.159.102.37";
+        ipv6 = "2a09:80c0:102::37";
+      };
       # ruby.dos.cit.tum.de
       ruby = {
         ipv4 = "131.159.38.70";

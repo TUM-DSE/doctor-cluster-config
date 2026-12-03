@@ -167,7 +167,7 @@ machines. Those machines also are not backed up.
     - [prometheus](https://prometheus.dos.cit.tum.de) - see [monitoring.md](./monitoring.md) for adding machines
     - [alertmanager](https://alertmanager.dos.cit.tum.de)
     - [buildbot](https://buildbot.dse.in.tum.de)
-  - login.dos.cit.tum.de [README](../modules/jumphost/README.md): ssh jumphost
+  - dosvm3.cit.tum.de (ubuntu VM itself), login.dos.cit.tum.de [README](../modules/jumphost/README.md): ssh jumphost, NixOS container [login.nix](../hosts/login.nix) on port 2222
   - ls1-coffee.dse.cit.tum.de: coffee backend
   - web.dse.in.tum.de: public website
   - dosvm1.cit.tum.de: pxeboot

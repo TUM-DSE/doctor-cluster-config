@@ -429,7 +429,7 @@ def deploy_ace(c: Any) -> None:
     deploy_nixos([host])
 
 
-def nspawn_container_host(name: str) -> DeployHost:
+def nspawn_container_host(name: str, target_host: str | None = None) -> DeployHost:
     """
     NixOS nspawn container inside an RBG Ubuntu VM (modules/nspawn-container.nix).
     :22 is the Ubuntu host, the container's sshd listens on :2222.
@@ -441,7 +441,7 @@ def nspawn_container_host(name: str) -> DeployHost:
         command_prefix=name,
         meta=dict(
             target_user="root",
-            target_host=f"{name}.r",
+            target_host=target_host or f"{name}.r",
             ssh_port=2222,
             flake_attr=name,
             flake_path="/var/lib/nixos-config",
@@ -463,6 +463,15 @@ def deploy_nixcache(c: Any) -> None:
     Deploy to nixcache (cache.dos.cit.tum.de/niks3, container on dosvm4)
     """
     deploy_nixos([nspawn_container_host("nixcache")])
+
+
+@task
+def deploy_login(c: Any) -> None:
+    """
+    Deploy to login (ssh jumphost, container on dosvm3)
+    """
+    # not part of the tinc network
+    deploy_nixos([nspawn_container_host("login", "login.dos.cit.tum.de")])
 
 
 @task

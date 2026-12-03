@@ -14,7 +14,8 @@ let
     specialArgs = { inherit self inputs; };
   } // args);
 
-  commonModules = [
+  # everything but the retiolum vpn: the public jumphost is not part of it
+  baseModules = [
     # only include admins here for monitoring/backup infrastructure
     ./modules/users/admins.nix
     ./modules/users/extra-user-options.nix
@@ -29,7 +30,6 @@ let
     ./modules/systemd.nix
     ./modules/cleanup.nix
     ./modules/zfs-dedup.nix
-    ./modules/tinc.nix
     ./modules/sshd
     ./modules/register-flake.nix
 
@@ -73,8 +73,12 @@ let
       # astrid and dan offline; 7.1.x is known good on amy/clara/ian.
       boot.zfs.package = pkgs.zfs_unstable;
     })
-    kartei.nixosModules.retiolum
     kartei.nixosModules.ca
+  ];
+
+  commonModules = baseModules ++ [
+    ./modules/tinc.nix
+    kartei.nixosModules.retiolum
   ];
 
   computeNodeModules =
@@ -121,6 +125,15 @@ in
         commonModules
         ++ [
           ./hosts/nixcache.nix
+        ];
+    };
+
+    login = {
+      nixpkgs.pkgs = pkgs-x86_64-linux;
+      imports =
+        baseModules
+        ++ [
+          ./hosts/login.nix
         ];
     };
 
