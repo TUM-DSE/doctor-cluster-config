@@ -104,6 +104,7 @@ Those servers (or individual devices) are sometimes used exclusively by a single
 Those serve as a github action runner for Systemprogramming + cloud systems lab.
 Graham runs the nixbot CI service (doctor reverse-proxies it; eliza is an aarch64 remote builder).
 See [nixbot.md](./nixbot.md) for documentation on how to add repositories and checks.
+nixbot builds in the [build farm](./nix-farm.md), which you can also use from your laptop.
 
 - [astrid](./hosts/astrid.md)
 - [dan](./hosts/dan.md), nfs backup
@@ -142,6 +143,9 @@ Ace is currently running Debian. To add users, see [these instructions](./morell
 
 ## OrangePi Ultra (ARM64)
 
+- [clockwork](./hosts/clockwork.md): Orange Pi 5 Ultra (RK3588), in the hardware lab
+  - No UEFI and no IPMI. See [orangepi-5-ultra.md](./orangepi-5-ultra.md) for the hardware notes and the install procedure.
+
 ## FPGA-servers
 
 Each of these machines is equipped with an Alveo U50 FPGA card. Those servers
@@ -163,7 +167,6 @@ machines. Those machines also are not backed up.
     - [prometheus](https://prometheus.dos.cit.tum.de) - see [monitoring.md](./monitoring.md) for adding machines
     - [alertmanager](https://alertmanager.dos.cit.tum.de)
     - [buildbot](https://buildbot.dse.in.tum.de)
-  - doctorold (vmbhatotia43.in.tum.de, 131.159.102.4): previous monitoring VM, only forwards :80/:443 to doctor.r until the CNAMEs point to dosvm5
   - login.dos.cit.tum.de [README](../modules/jumphost/README.md): ssh jumphost
   - ls1-coffee.dse.cit.tum.de: coffee backend
   - web.dse.in.tum.de: public website

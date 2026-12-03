@@ -24,6 +24,7 @@ let
     "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCk5NDpY5ZdeUZl1jwiPuUgDad9i9oKxq2Ocm/P2Nf6SVMgl6aaiWEPzS7QfkZpOCqwtBqnBdUoykvQ8RwGCBoA7H9KiV0laqZFIbdNmiFKhZX4KQk8WVVxBlVgUIpLfp1eN7iu1PX0shO7/+zkObF2lAP2XMWpPOanfB1sHS2Um4AdEaYo+4QlUdrBS3WwBDLnuZdsG6B3CfAfVdj+zuJALnKdd/p+HUzDKD031SFGYUT7pzvsOVkmrvNbSv3l2dbVUKVjC7NDTMb3tk0iIGT5RdyYNth6mdR4EgtjNl+vZqWiM/1wRoY7SZ1gmSaXkgNNU3DM9tU7IHc0JFGXjRCxdNVy8EuxZ0f/szvVt9RyuCizkpJ6WJBKjqX651uDLxNJ4FV2qTK4jBANKpWVt5J4BIjCeIOCTSsRoW61WSefQy2LovHr/1B9/vmYsOsicYOd41lcCjJ1AuHIY6HzYS7nvxaFHoC0hvxJsFgCxHUHjDqjfuRaiBthtZu/2cRWcJybYWmsfRn7cKPKFNo7VscC1Hu0YVyKQMxyzq1y9lC54IXjoFrnkicUYYLA6jU5qwoadvPqCSnGfOZBKSW1gFOZYfGKlf0u/CDCqdm1IfVGXQwONzJaELhpmV9bcING0cXLs+XfLe5kPhg7vXb8qHTgC37Jtodf/+s3M4SbW7WA4w== hvub@hack-haven"
     "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCY1+b1HIuJ4hy+NMst9qjJmBCY9Zyk8rrZlUyXGy0ll06kLwUiDNzcKUuKFH1y3zsn+1yGZFFjZUWi4mnpyNWSkSsQ1HJcuz2bFLw+5UyF42K+HPyeq6SE7xZcZ/cEE508Mqms/hIjl+tffRtoA2jxDZNdEjk9Qq/gzuYJo0b13bqpDRnrU1vUIk7egw4XOU29Wl7tpdKiESf6fow+Hi71BoLUeBjtJp6lRr/oqmpxPcFgI4BQD61VuPH3BeQIlZl8TWmqiZ+XjOHxxqkDCH+f4ZdM++P1p8kIkhz8wZ3ajNIbJFnqCxOBkd/zTNLnKCmZafW0SlIm1rLh8W1na97wKJCGCPjTVzrq5dVTG6sEApuBx1kTk3Ir44V78CwkN2X0bTJmWyj/5QxF5cEbKlkP9UKmSFiDlk5/nnxPsWkNhIzyaEMTP/pZFWgAK1aWXwh9/kLn/YSTjKs5BhIjEw4EuFybWgiNzn2Cy38Ir5oR1XA+vmS0flti4K9eHWGzjxGcSb53jOcqWdILiTV0iPq+0H1mUCr5ZIUGF06FBjdEkpxlmg9PsTdf/uIkvkicYVQLUsG25oNZg+oOa0eJEuAqR48VSDvNwUn2sbaX22J22eQFEkaqgr+W6oGOny87Ig6fFglNNWQeLOS/mJ8HKnRS2rkxu2i6VYwLZIulVGpS7Q== hvub@TUM-Thinkpad"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICIcTGN4oUHWpslXebHwhZjs2BKljT/HUmVf2ipcvDhb jan_2026"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII9nUMJO9LxbvSJKNKpUxlPlPoezjHIC37qGG8P15R8k harshanavkis@dos-cluster-automation"
   ];
 
   chenjiyangKeys = [
@@ -37,6 +38,7 @@ let
 
   masaKeys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIODydnvMp1+Ppx4J4IwXtnxwJhAVrFc4oRj5GEmimX8 masanori.misono@in.tum.de"
+    "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAyuypyn345+1RpWHduoA0wa/u4S03sP/Q2UaLIPy/fczNXKcVJ4UDQbvAquv9qZICD4u8kZRyDT9twLoWvkU+dPS4ImH4sAOyBLZx44jaunP8Hls2hmZjEQk88OQbrhRdzITfCuZ18lwf/bJG2YdLKvx7WbV17dX7kn1SwP+CNqjnAQBxWBreAKYjju2yu3xHu6b5fqwisSs4cexRET7OFMSxY28prIca++RZy5+bOtGyBIMkc7ZQbeXcWZ6gw5mvEawfuk01aJmHWJVIGlf7UpZ6qIBuZK9MErM9xYYq4eevnQrsd+9pRAM/OFl1fQ8V/qojgD8wrvappG/eWl8rZeeWGhpEKqELqyq+Ct+aZd6nZSOBI1st2lGZabHz17+mk00KhsW5x7ovjsEajYiBgKMko0DySOSdxmy1WSWgQ+EJO1wo2bXbQVpkcREQSOe7cV0arNHwWFOojRNJQO2Nih13XlFXQX6pbH9VkclFqKdLGUglOkMgn3RyCayA+mGi6cJt2bzoTmstmzRdyzrQcK4nxkm+UIvUXxVZqY7AXtRqKItbXMo/5dVikIK3lOxaiEq6hHPhUVcY+4dbp/rsAzjozEAREmuCcPx2jL621voHa6RNJbZSz7y4WUqvaiuqc1w7r9sV4UlZV5jLo1POfnKlHhnXlWQbzYQygXI8izZNpcEULqHIII7VjxnYn2PiHAJWj7QUWG5FyVOFn3gt7k9fkxDpbSgooSzkSy+gOV4qkhWt2Zfhp+bBzz/b4ORhuVXzP+wNwun81ez/VvkwBVcmU22RrKZQsYnHwU6ws8HtzY/CSEYv0tb6ddWeP8jz3jIP+c94EhxMYlcd/XEufQOeTLRKUCyX6h+yBCG/5RRf+Zlz55SYzARV4kboIYVxL7GB33+Jf00cR2oW4lHmey28GhvU/PmKENXXKT3Nc389zJbNj3Io2KleUmMOu8twwYWAdrbM9Q8RAyu75ebRKgWd4mUcAkwg6cwHFZUowJzngybo5ss/cX2+cD/ZbtrV5Gki0zjvLQ2Mx6nBf4nd6dsSUj537lQDim/NG1Hnw84iMs5DXYKmqNiLRUjRe/4QIxGjGALHZPYfUATIK0JiiTsLN0Y94VSj8QbpYIiYCp/b7WAS5otBGvupb5rt8gIQaSty2ErLFAMsKCrRarNjZiAWFi9KKAAJTQ7ssEGObN1xgn0PIg3OgHpfSUBzWA71ZRI00KOsfKe0z+l10jxxqTdH347UqV0WYRLezm92VsbSsCzb0img3lkAt7U128AxlpfFS1TIUGuhYFTlwLiCXMG07NmAODcnrbiUJ9Nv9OPFypL99SS/6Z1CUrBllZY/sleFRosr9/WNlzT3EvdF/5agsUKFR2Ha5Nbuc/SG8oD5gwkEfiv8him4UYJaLjh7fFrraNEMUEMjoY1WiV1ZZxEX44T2LNpi1F/67r98yK8sWBSc4YUFOyv5o4hcRIt/XjLGs5gRd8b5oXhBykApkL9AoiD0h3xQUYYGzetMfhdtQI3j6TMNmWXOU1nmQk/NKVSPG+Ani649s09ZaaqF4YE6vKeVV+xForbcvlNYvrk90uP+9pT67Tcky44G6ng3tHQAMfPbemW5T+NOxxPsjfL26gn/8JJbmxkJhLZzwddALB9B+d0fcEKzUAFC9j2GHFzbbzGsC/tBFmXxoo/Xbzrybv4P2gKcyWT4DRcJvpLQf8EuxFmpalbrRGXC+k0aM1i662/5UqWi+1a4S8C1gA1nt36GspZu0upFKRopgPP43Tzsv0lg05b9dsWIcEYq masanori.misono@in.tum.de"
   ];
 
   sebastianKeys = [
@@ -50,6 +52,7 @@ let
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBzLGDgXaT6+pWNDa5UazUO2RAvlWwkrGLNiWHSy+dkp"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBovteXjmdsqJ432B4rZillIjnfe7Sx2LhfMg2WtkAks"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAIW6vfXtJDp7/ZehGQbjOfMXio4Ojjr7xU5YkN31PSi"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICaHIm3OU6aSahWlN5uN8MqoYQFx2s1KBJMqsp7zKgV1"
   ];
 
   franciscoKeys = [
@@ -58,6 +61,7 @@ let
 
   ilyaKeys = [
     "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDFjTHpdkrcZhIU1caiNi1n+NeSWMqhfeW2ookRJzMxaBXZ7CLLJWtzmNl/E76PDUdU97Kok+z49V0xPkNzJOAhc9a3mUjldJZHtqEXTnXMcr6CUqRHRh/0Jo7Q/xmfPn58IKjptLpgBZP9eZQQ4fqhQmuOcFvWF/v/NQV1rdqs4n5FbMd7W0CG7DJhz4Oh2Z8JgTP5g7VpxCK10Q148a9CKDBXB/PoVKHGHLdklCglv8spSCUT/BANymOdAiqpySOVg5QJmbojyHSD73NW3apmo6Ey2YfCsfVaUVuE/VmESOzvNLRW2WBHX6/8+8evUs/kwlTvE4deWBPd2/KPpqpwXT6JwiwXiUwxWs6n15fLd08pqf/5wbNMA0kLtM2xskPGykxMVu+CZBSw4O8tiufFodEaC3BAwBObtEWqaHI+wURQaDfRdZP6uBWvgeyL4LuUwuZzmP3oW38qqjOtlP1h9CNaE7W1iFQSBijnsSAkLVP4rXo6A8+LTBj2qS5R/Ks= meandres@kushana"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIINx1B6kJNOk6J8e0lc67AVBLkuMilNEnIcmalsyhrgD ilya@l"
   ];
 
   teofilKeys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINkwdkIadTpo9JCWnxwtTiQu/PmQW7W4wAYZtVNGAqZK" ];
@@ -68,13 +72,6 @@ let
 
   davidKeys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOspUL7xyTeVmDpu5C6rode5SjqNPLekcQho6YRDG7gT david.schall@tum.de"
-  ];
-
-  mfKeys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINK0/PSpRypoFe8NQ1BHjCyxraIvhX/0q6OIO7DYnmyq Martin Fink"
-    "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCshvYXlVtnaApJlB5BFhfZLWXnY4/9JKdNf3PFuPV8ZKU2Ssk7uAR5O5COVKDb9HnvArF7v+eoxKFmhwGXnlEU= Martin Fink"
-    "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBHGipyrOUVsSJNF2b944RUj1ywfdKqsgAhJW4rBbyjOPV2gx5LVLB5M9Cq71WBJIdmxOJ1slAtHhb0QI6JFjCTU= Martin Fink"
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOGSE0pCqFTlMQVPNM6sPQjdb3BON7rJwWc+KrMajb8A martin@doctor"
   ];
 
   nateKeys = [
@@ -106,7 +103,7 @@ let
   ];
 
   anubhavKeys = [
-    "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCpbDrBEK7kwqqutJ9Y1naVLO1txdy+uKar5FGxxGWvKb02RrJefAizJ+7FSqmTIrLEWQPs9yhfVWUk8jlH8PxxroPD2m89BztAaCr9c3RUWAU/PWsJKB3gxDownYC3uZt/4j8DIwnBMKMq8fJt9GQ3O36XxZ2OSJp7kJ1vbKhYYXyMoGfZnDJMo+zfFJkJNfoLb1HR1IIHAmM7dvF5s997VuDMprJ3PqnIVp+zQc/QpPlBHSpRYI9WxOtSo+kdF0yA1GbtbnY76A/IeapDWVfhUR2cEKyCIia0Y4Rgv57W7Hnu5kKTWm3jpUyMTkcAji/rrvrNjvmSybFv9xqlXL0cCwSStQ1TgE59M8WYIxTNtThGhVfD5EfnnPixU6AQmJT7oLp7F8k2Jy7JBTMM9qM06Xy4vhkDE2OyyUSZ596GoWotqa7pcRXGLzm7Z2zSmIUGVW84VA2t/A+ZynghXYJtG7MwQWSSf0RHV8lUDsRQAmImTsToONVXZtqq6pzOY6c= anubhav@anubhav-ROG"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO0SYfJkFPu3SfvMlDfrr+Syy6tAcjCnV4aZs6gDPLon panda@nixos"
     "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDPGx6ZevvIeVpRzN5CmUuC7dskP/8sFsYJUA165reuYP5TGb9FDnDvd1VtV+rr12lvXCbqbB5vFkbtWCFQ5qblSoNuqD3fhwL6/+tF8WVUy1TvxfpXAUpIiByIukIGF6zIw4KVwcv54jEy11quxb5+MIYY0fR+GOfG0AiHjmr56c09xvzRIa4jDVDyXjwYE4FMw4X1oXv2S3puaXa3OPRExP9uUNV95KuqPDGkuetoDeqmK17MR9yb9xKvW4F2nEMc8jG34QmZlos5XGxxqJz1krQJODF35zYDWz9nje15Xk0PRkOgde0AVKHHI9SmyH9pAtCrMyc6ch1YL6z0z/0BumEbZ20JYnvxuFGxbnEX0tCoM9Vvq8KaUKkbwaeEZWeWC5pOnLLsIOSJqLdoisUNCCb3OfkXfTnSoP1235+jrH5m/rOCYsERQ0wkaC9sQwSxK2eYpdD897XY1cXDveqoKx5tV/gUR6gho1SSRJHF8k7gZ4nDu3eNmiX/uQcpOoRAEyCp5jgJMgDucr9I81DODOX3G+KdvUiawB/lOf2CQX0NTBhxo74Fqy+P4NB0T7nWQ/0n2X9XNjtiMGRh+NmRUqZQvtglOuRGjZ9OOXBL+zhSraYQGO8GsyLhVLYmXrNhYH39qRl2XfkjgyynfuOe8TuL9GW2UBDA3d3dx7dLXQ== panda@Anubhavs-MacBook-Pro.local"
   ];
 
@@ -126,6 +123,15 @@ let
 
   ilgazKeys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHd8sv/lztuBI59iI5Pp4P6P/K0TkK9GyN8hS045pyK+ ilgaz@ilgazs-MacBook-Air.local"
+  ];
+
+  achretoKeys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBz7oC0k49ZIFNxupIWDkYH89RCjen7LzmF75cn33P2Z achreto@reto-ethernet.dos.cit.tum.de"
+  ];
+
+  jannikKeys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHcGR16x/38pzE7bidJu8Ow778pogCqN2U9h5Y6LZ8Xj jannik@jannik-ThinkPad-E15-Gen-2"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKK6oftZ6a5sh92Rhism9CV4+vWt/iIJHTSH5OdKpEeZ jannikpfliegerchair"
   ];
 
   extraGroups = [
@@ -185,16 +191,6 @@ in
         uid = 1012;
         openssh.authorizedKeys.keys = atsushiKeys;
         xrdpAccess = true;
-      };
-
-      # Martin Fink
-      martin = {
-        isNormalUser = true;
-        home = "/home/martin";
-        inherit extraGroups;
-        shell = "/run/current-system/sw/bin/zsh";
-        uid = 1016;
-        openssh.authorizedKeys.keys = mfKeys;
       };
 
       # Jiyang Chen
@@ -436,7 +432,28 @@ in
         openssh.authorizedKeys.keys = ilgazKeys;
       };
 
+      # Reto Achermann
+      achreto = {
+        isNormalUser = true;
+        home = "/home/achreto";
+        inherit extraGroups;
+        shell = "/run/current-system/sw/bin/zsh";
+        uid = 2008;
+        allowedHosts = [ "all" ];
+        openssh.authorizedKeys.keys = achretoKeys;
+      };
 
+      jannik = {
+        isNormalUser = true;
+        home = "/home/jannik";
+        inherit extraGroups;
+        shell = "/run/current-system/sw/bin/bash";
+        uid = 2080;
+        allowedHosts = [ "all" ];
+        openssh.authorizedKeys.keys = jannikKeys;
+      };
+
+      # reminder: new staff members should get a uid in the range 1000-1999
 
       # add staff to root account as well
       root.openssh.authorizedKeys.keys =
@@ -466,7 +483,6 @@ in
     nix.settings.trusted-users = [
       "joerg"
       "harshanavkis"
-      "martin"
     ];
   };
 }

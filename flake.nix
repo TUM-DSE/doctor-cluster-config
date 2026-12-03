@@ -34,6 +34,15 @@
     niks3.inputs.nixpkgs.follows = "nixpkgs";
     niks3.inputs.treefmt-nix.follows = "treefmt-nix";
 
+    nix-grpc-store.url = "github:Mic92/nix-grpc-store";
+    nix-grpc-store.inputs.nixpkgs.follows = "nixpkgs";
+    nix-grpc-store.inputs.niks3.follows = "niks3";
+
+    nix-fast-build.url = "github:Mic92/nix-fast-build";
+    nix-fast-build.inputs.nixpkgs.follows = "nixpkgs";
+    nix-fast-build.inputs.flake-parts.follows = "flake-parts";
+    nix-fast-build.inputs.treefmt-nix.follows = "treefmt-nix";
+
     nixos-generators = {
       url = "github:nix-community/nixos-generators";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -75,7 +84,7 @@
     nixos-apple-silicon.inputs.nixpkgs.follows = "nixpkgs";
     nixos-apple-silicon.inputs.flake-compat.follows = "";
 
-    hosthog.url = "github:pogobanane/hosthog";
+    hosthog.url = "github:TUM-DSE/hosthog";
     hosthog.inputs.nixpkgs.follows = "nixpkgs";
     hosthog.inputs.flake-parts.follows = "flake-parts";
 
@@ -126,6 +135,7 @@
             checks =
               let
                 aarch64-linux = [
+                  "clockwork"
                   "donna"
                   "yasmin"
                   "ace"

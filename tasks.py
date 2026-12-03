@@ -253,6 +253,7 @@ HOSTS = [
     "river.dos.cit.tum.de",
     "jack.dos.cit.tum.de",
     "clara.dos.cit.tum.de",
+    "clockwork.dos.cit.tum.de",
     "amy.dos.cit.tum.de",
     "rose.dos.cit.tum.de",
     "vislor.dos.cit.tum.de",
@@ -462,26 +463,6 @@ def deploy_nixcache(c: Any) -> None:
     Deploy to nixcache (cache.dos.cit.tum.de/niks3, container on dosvm4)
     """
     deploy_nixos([nspawn_container_host("nixcache")])
-
-
-@task
-def deploy_doctor_old(c: Any) -> None:
-    """
-    Deploy to doctorold (previous monitoring VM, forwards to doctor)
-    """
-    host = DeployHost(
-        "graham.dos.cit.tum.de",
-        user="root",
-        forward_agent=True,
-        command_prefix="doctorold",
-        meta=dict(
-            target_user="root",
-            target_host="doctorold.r",
-            flake_attr="doctorold",
-            flake_path="/var/lib/nixos-config",
-        ),
-    )
-    deploy_nixos([host])
 
 
 @task
