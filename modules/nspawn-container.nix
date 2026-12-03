@@ -45,14 +45,15 @@
   services.openssh.ports = [ 2222 ];
   services.openssh.startWhenNeeded = false;
 
-  # shared network namespace, the Ubuntu host manages the uplink
-  systemd.network.networks."ethernet".extraConfig = ''
-    [Match]
-    Type = ether
-
-    [Link]
-    Unmanaged = yes
-  '';
+  # Shared network namespace, the Ubuntu host manages the uplink. This has to
+  # sort before 10-ethernet from ./network.nix, otherwise the container runs
+  # a second DHCP client on the host's interface and takes the host's
+  # addresses down with it when it stops.
+  systemd.network.networks."05-host-ethernet" = {
+    matchConfig.Type = "ether";
+    linkConfig.Unmanaged = true;
+  };
+  systemd.network.wait-online.enable = false;
 
   services.resolved.enable = false;
 }
