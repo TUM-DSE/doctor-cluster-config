@@ -92,6 +92,30 @@
        line: "+:tunnel:ALL"
        insertbefore: "^-:ALL:ALL"
 
+   - name: Install unattended-upgrades
+     apt:
+       name: unattended-upgrades
+       state: present
+   - name: Enable daily unattended upgrades
+     copy:
+       dest: /etc/apt/apt.conf.d/20auto-upgrades
+       owner: root
+       group: root
+       mode: '0644'
+       content: |
+         APT::Periodic::Update-Package-Lists "1";
+         APT::Periodic::Unattended-Upgrade "1";
+         APT::Periodic::AutocleanInterval "7";
+   - name: Reboot automatically when upgrades require it
+     copy:
+       dest: /etc/apt/apt.conf.d/52unattended-upgrades-local
+       owner: root
+       group: root
+       mode: '0644'
+       content: |
+         Unattended-Upgrade::Automatic-Reboot "true";
+         Unattended-Upgrade::Automatic-Reboot-Time "04:00";
+         Unattended-Upgrade::Remove-Unused-Dependencies "true";
    - name: Update and upgrade apt packages for security updates
      apt:
        upgrade: yes
