@@ -210,6 +210,9 @@
       compression = "auto,zstd";
       startAt = "daily";
       environment.BORG_RSH = "ssh -i ${config.sops.secrets.tum-borgbackup-share-ssh.path}";
+      # The default host id is not stable across runs here, so borg would
+      # never recognise and remove its own stale locks after a crash.
+      environment.BORG_HOST_ID = "${config.networking.hostName}@borgbackup";
       preHook = ''
         set -x
         # Mount the snapshot explicitly instead of using the .zfs/snapshot
@@ -271,6 +274,8 @@
       ];
       extraCreateArgs = [ "--exclude-caches" ];
       environment.BORG_RSH = "ssh -i ${config.sops.secrets.tum-borgbackup-home-ssh.path}";
+      # see nfs-share
+      environment.BORG_HOST_ID = "${config.networking.hostName}@borgbackup";
       preHook = ''
         set -x
         # Mount the snapshot explicitly instead of using the .zfs/snapshot
