@@ -15,12 +15,7 @@ in
   users.users.tunnel = {
     isSystemUser = true;
     group = "tunnel";
-    openssh.authorizedKeys.keys =
-      (import ../lawful-access/util.nix {
-        inherit lib;
-        config = cluster;
-      }).filter
-        sshKeys;
+    openssh.authorizedKeys.keys = sshKeys;
   };
   users.groups.tunnel = { };
 

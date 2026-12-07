@@ -94,7 +94,6 @@ let
       ./modules/mosh.nix
       ./modules/qemu-bridge.nix
       ./modules/doctor-VMs.nix
-      # ./modules/lawful-access
       ./modules/nix-index.nix
       ./modules/no-nouveau.nix
     ];
