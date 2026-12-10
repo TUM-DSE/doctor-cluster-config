@@ -199,6 +199,7 @@ in
       uid = 2114;
       allowedHosts = [
         "ian"
+        "martha"
       ];
       openssh.authorizedKeys.keys = wangcKeys;
       expires = "2027-03-31";
