@@ -59,6 +59,7 @@
 
   imports = [
     ../../modules/users
+    ../../modules/serial-log
   ];
 
   sops.defaultSopsFile = ./secrets.yml;
