@@ -99,13 +99,23 @@ Boot from that ISO and connect via SSH.
 
 > **Note:** If you have a jump host configured in your SSH config (e.g. `ProxyJump` for the cluster), it will likely not work. Connect directly using the server's IP address instead: `ssh root@<ip-address>`.
 
-### Via Netboot (untested)
+### Via Netboot
+
+`doctor` serves the installer to machines armed for it (`modules/netboot`):
 
 ```
-nix shell .#netboot-pixie-core --command "sudo netboot-pixie-core"
+inv netboot --host $hostname.dos.cit.tum.de
 ```
 
-This offers a NixOS installer image via PXE network boot. Boot the server from the network. Given that your SSH key is in `modules/users.nix`, connect via `ssh root@$host` once it's up. Make sure your ssh-agent is running for later `inv` commands to work.
+This arms the host's MAC address from `modules/hosts.nix`, power cycles it into a network boot via IPMI and prints the address to connect to. Pass `--mac` for hosts without an entry and `--no-ipmi` to reboot the machine yourself. You need the RBG VPN for IPMI and the tinc VPN to reach `doctor.r`.
+
+The machine must boot in UEFI mode without Secure Boot, from the NIC registered in the Struktur DB. RBG's DHCP points UEFI clients on `il01` and `il01_16` to `ipxe-x86_64.efi` or `ipxe-aarch64.efi` on `131.159.102.39`.
+
+The installer runs from RAM. Reboot to leave it. Unarmed machines boot from disk. The command disarms the machine when it exits. `inv netboot-status` lists armed machines and `inv netboot-disarm --host $hostname.dos.cit.tum.de` removes one. Leftovers expire after a day.
+
+The boot log and a login prompt appear on every serial port (`inv ipmi-serial --host $hostname-mgmt.dos.cit.tum.de`).
+
+Given that your SSH key is in `modules/users/`, connect via `ssh root@$ip` once it's up. Make sure your ssh-agent is running for later `inv` commands to work.
 
 ## Generate Hardware Config
 

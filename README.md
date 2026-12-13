@@ -56,6 +56,9 @@ Available tasks:
   ipmi-powercycle          Power cycle a host via IPMI
   ipmi-reboot-bmc          Reboot the BMC (IPMI firmware)
   ipmi-serial              Connect to the serial console of a server via IPMI
+  netboot                  Boot a server into the NixOS installer: inv netboot --host amy.dos.cit.tum.de
+  netboot-disarm           Stop offering the installer to a server, i.e. after an interrupted inv netboot
+  netboot-status           List the MAC addresses that get the installer on their next network boot
   print-age-key            Scans for the host key via ssh an converts it to age, i.e. inv scan-age-keys --host <hostname>
   print-tinc-key
   reboot                   Reboot hosts. example usage: fab --hosts clara.r,donna.r reboot

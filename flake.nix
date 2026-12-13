@@ -142,6 +142,7 @@
                   "eliza"
                   "joy"
                   "install-iso-aarch64-linux"
+                  "netboot-installer-aarch64-linux"
                 ];
                 machinesPerSystem = {
                   inherit aarch64-linux;
@@ -239,8 +240,11 @@
                       }
                     ];
                 };
+                nixosTests = lib.optionalAttrs (system == "x86_64-linux") {
+                  netboot = pkgs.testers.runNixOSTest (import ./modules/netboot/test.nix { inherit self; });
+                };
               in
-              nixosMachines // devShells // homeManager // flakeInputs // crossToolchains;
+              nixosMachines // devShells // homeManager // flakeInputs // crossToolchains // nixosTests;
           };
       }
     )).config.flake;
