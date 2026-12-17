@@ -53,6 +53,10 @@ let
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO7bi9+G3iAqkye5M4wL5qi4A+BoToLd1kmoAka4EEBe sebastianrogg-defer"
   ];
 
+  fabianhaeuselKeys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEAPPg844s52C7wtDSyHxMBNMFKlYWzj7sTKknHEp5pU ge87tov@mytum.de"
+  ];
+
   florianKeys = [
     "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIIRNKR0dU1OVVLPrGCCWR7LkBEtcV+bvDdx3uG7/DvkpAAAACXNzaDpsb2dpbg==  sk-ssh-ed25519@openssh.com"
     "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIB2L5+55IgmPP3rw5XAbbQYAM1wHyDXhah2XBFq3krzWAAAACXNzaDpsb2dpbg==  sk-ssh-ed25519@openssh.com"
@@ -259,6 +263,21 @@ in
         "steve"
       ];
       openssh.authorizedKeys.keys = sebastianroggKeys;
+      expires = "2027-04-30";
+    };
+
+    # Fabian Häusel, BSc thesis w/ Peter W. (can be removed after Mai 2027)
+    fabianhaeusel = {
+      isNormalUser = true;
+      home = "/home/fabianhaeusel";
+      inherit extraGroups;
+      shell = "/run/current-system/sw/bin/bash";
+      uid = 2334;
+      allowedHosts = [
+        "jamie"
+        "steve"
+      ];
+      openssh.authorizedKeys.keys = fabianhaeuselKeys;
       expires = "2027-04-30";
     };
 
