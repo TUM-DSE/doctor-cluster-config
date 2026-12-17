@@ -1,49 +1,58 @@
 {
-  # Serve Qwen3.8-27B via vLLM's OpenAI-compatible API.
+  # Serve Qwen4-35B-A3B via vLLM's OpenAI-compatible API.
   # Runs as a Docker container because nixpkgs has no maintained CUDA-enabled
-  # vLLM package. FP8 checkpoint (~28GiB) is used to fit the 48GB A40
-  # (weight-only FP8-Marlin kernels on Ampere). Only 16 of 64 layers keep a
-  # KV cache (hybrid attention). With the vision tower loaded and encoder
-  # cache reserved (~0.9GiB), fp8 KV still fits the full 262144 context.
-  # Flags follow https://recipes.vllm.ai/Qwen/Qwen3.8-27B
+  # vLLM package. Qwen's FP8 checkpoint is an MoE with ~3B active parameters;
+  # its weights take ~40GiB of the 48GB A40, while the 20GB n-gram table stays
+  # in host RAM. That leaves only ~2.5GiB for the KV cache, so the context is
+  # sized by vLLM (about 170k tokens, shared by all running requests).
+  # A third-party 4-bit pack would be faster and leave 20GB for KV, but did
+  # worse than FP8 on a hard coding task.
+  # Flags follow https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b, minus the
+  # NVFP4 KV cache, which needs SM89 or newer.
   virtualisation.oci-containers = {
     backend = "docker";
     containers.vllm = {
-      image = "vllm/vllm-openai:v0.28.0-cu129-ubuntu2404";
+      # Qwen4 on a quantised checkpoint needs vLLM > 0.35.0; no release has it
+      # yet, so pin the nightly that was tested on jack (0.36.0rc1.dev97).
+      image = "vllm/vllm-openai@sha256:4ecad8240f9038c6c582579945250829939701086b1196f28b752e771b4d3d42";
+      environment.VLLM_USE_RUST_FRONTEND = "1";
       cmd = [
         "--model"
-        "Qwen/Qwen3.8-27B-FP8"
+        "Qwen/Qwen4-35B-A3B-FP8"
         "--served-model-name"
-        "qwen3.8-27b"
+        "qwen4-35b-a3b"
+        # Stable alias, so clients survive the next model switch.
+        "qwen"
+        # The checkpoint ships its own tokenizer and processor code.
+        "--trust-remote-code"
         # Cap multimodal items per prompt so vLLM's encoder profiling run
         # reserves less VRAM; video is disabled entirely.
         "--limit-mm-per-prompt"
         ''{"image":4,"video":0}''
-        "--mm-processor-cache-gb"
-        "1"
         "--host"
         "::"
         "--port"
         "8000"
         "--max-model-len"
-        "262144"
+        "auto"
+        # The default of 256 needs more recurrent-state cache blocks than fit;
+        # with ~170k tokens of KV cache more than 8 parallel requests are moot.
+        "--max-num-seqs"
+        "8"
         "--kv-cache-dtype"
         "fp8"
         "--gpu-memory-utilization"
-        # 0.94 yielded 231k KV tokens with vision; 0.96 covers the full context
-        # (CUDA graph memory is profiled separately since v0.21).
         "0.96"
         "--reasoning-parser"
-        "qwen3"
+        "qwen4"
         # Required for OpenAI-style tool/function calling (e.g. coding agents)
         "--enable-auto-tool-choice"
         "--tool-call-parser"
-        "qwen3_coder"
+        "qwen4"
         # Always report token usage (incl. prefix-cache hits) to clients.
         "--enable-force-include-usage"
         "--enable-prompt-tokens-details"
         "--disable-uvicorn-access-log"
-        # Built-in MTP draft head; dense 27B decode is bandwidth-bound on the A40.
         "--speculative-config"
         ''{"method":"mtp","num_speculative_tokens":3}''
       ];
