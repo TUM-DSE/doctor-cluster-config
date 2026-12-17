@@ -189,6 +189,8 @@ in
       uid = 2113;
       allowedHosts = [
         "graham"
+        "jamie"
+        "steve"
       ];
       openssh.authorizedKeys.keys = marklKeys;
       expires = "2027-03-01";
