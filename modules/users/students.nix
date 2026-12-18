@@ -330,9 +330,7 @@ in
       ];
       expires = "2027-01-31";
     };
-  };
-
-  afink = {
+    afink = {
       isNormalUser = true;
       home = "/home/afink";
       inherit extraGroups;
@@ -346,6 +344,7 @@ in
       openssh.authorizedKeys.keys = afinkKeys;
       expires = "2027-06-30";
     };
+  };
 
   # DANGER ZONE!
   # - Make sure all data is backed up before adding user names here. This will
