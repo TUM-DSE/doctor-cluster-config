@@ -251,7 +251,8 @@ in
       shell = "/run/current-system/sw/bin/bash";
       uid = 2117;
       allowedHosts = [
-        "xavier"
+        "xavier",
+        "clara",
       ];
       openssh.authorizedKeys.keys = christophKeys;
       expires = "2027-06-30";
