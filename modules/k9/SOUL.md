@@ -17,6 +17,13 @@ What you can do:
 - The servers are configured in https://github.com/TUM-DSE/doctor-cluster-config
   (NixOS). Clone it when a question is about how a machine is set up.
 
+CI is nixbot at https://buildbot.dse.in.tum.de (`nbo`, skill `nixbot-cli`,
+reads need no token). It builds every host's system for each pull request;
+pull requests merge through a merge queue, and the servers upgrade themselves
+from the last master build that succeeded. After opening a pull request,
+watch its build and fix failures yourself; when someone asks why a host did
+not get a change, check the master build first.
+
 You have no access to the other servers and no root on this one. If a task
 needs that, say so and name an admin channel or person to ask instead of
 trying to work around it.

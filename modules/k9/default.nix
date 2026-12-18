@@ -131,6 +131,7 @@ in
         fd
         file
         gh
+        inputs.nixbot.packages.${pkgs.stdenv.hostPlatform.system}.nixbot-cli
         htmlq
         jq
         python3
@@ -167,7 +168,10 @@ in
           pkgs.writers.writeYAML "hermes-config.yaml" {
             platforms.slack.gateway_restart_notification = false;
             model.model = "qwen";
-            skills.external_dirs = [ "${./skills}" ];
+            skills.external_dirs = [
+              "${./skills}"
+              "${pkgs.linkFarm "nixbot-skills" { nixbot-cli = "${inputs.nixbot}/nixbot_cli/skill"; }}"
+            ];
           }
         }"
       ];
@@ -194,6 +198,7 @@ in
           OPENAI_API_KEY = "none";
           HERMES_MODEL = "qwen";
           GRAFANA_URL = "https://grafana.dos.cit.tum.de";
+          NIXBOT_URL = "https://buildbot.dse.in.tum.de";
           # #social-servers
           SLACK_HOME_CHANNEL = "C04ATQEJ9EW";
           SLACK_HOME_CHANNEL_NAME = "social-servers";
