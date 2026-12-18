@@ -10,7 +10,7 @@ metadata:
 
 # Pull requests as tum-k9-bot
 
-`gh` and git are authenticated as `tum-k9-bot` (`$GH_TOKEN`). The account has
+`gh` and git are authenticated as `tum-k9-bot`. The account has
 no rights on anybody's repositories, so every change goes through a fork.
 The token only covers public repositories.
 
