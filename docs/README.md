@@ -160,7 +160,7 @@ machines. Those machines also are not backed up.
 ## Others
 
 - RBG VMs:
-  - dosvm5.cit.tum.de (ubuntu VM itself), doctor.dos.cit.tum.de (nixos container in VM) [doctor.nix](../hosts/doctor.nix): borg backup target, monitoring
+  - dosvm5.cit.tum.de (ubuntu VM itself), doctor.dos.cit.tum.de (nixos container in VM) [doctor.nix](../hosts/doctor.nix): borg backup target, monitoring, netboot server for the NixOS installer ([ADD_SERVER.md](./ADD_SERVER.md#via-netboot))
     - [grafana](https://grafana.dos.cit.tum.de) - login with your RBG/CIT account (same as for login.dos.cit.tum.de, not the TUM-ID). Everyone in the DOS org (rbgOrgZug=DOS) can log in; dosvm5 admins get grafana admin
     - prometheus/alertmanager are behind [authelia](https://auth.dos.cit.tum.de): RBG/CIT password or passkey (register one under auth.dos.cit.tum.de → settings; the confirmation code is mailed to your CIT address)
     - SSHing into the nixos container that runs all services: use the login.dos.cit.tum.de jumphost as usual, but ssh on doctor.dos.cit.tum.de uses port 2222!

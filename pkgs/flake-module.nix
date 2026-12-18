@@ -64,21 +64,15 @@
           nix-fast-build = inputs'.nix-fast-build.packages.default;
           pluginDispatcher = inputs'.nix-grpc-store.packages.plugin-dispatcher;
         };
-
-        netboot = pkgs.callPackage ../modules/netboot/netboot.nix {
-          # this nixosSystem is built for x86_64 machines regardless of the host machine
-          pkgs = inputs.nixpkgs.legacyPackages.x86_64-linux;
-          inherit (inputs.nixpkgs.lib) nixosSystem;
-          extraModules = [
-            self.inputs.sops-nix.nixosModules.sops
-            { _module.args = { inputs = self.inputs; inherit self; }; }
+      } // lib.optionalAttrs pkgs.stdenv.isLinux {
+        netboot = pkgs.symlinkJoin {
+          name = "netboot";
+          paths = with self.nixosConfigurations."netboot-installer-${system}".config.system.build; [
+            netbootRamdisk
+            kernel
+            netbootIpxeScript
           ];
         };
-
-        netboot-pixie-core = pkgs.callPackage ../modules/netboot/netboot-pixie-core.nix {
-          inherit (self'.packages) netboot;
-        };
-      } // lib.optionalAttrs pkgs.stdenv.isLinux {
         install-iso = self.nixosConfigurations."install-iso-${system}".config.system.build.isoImage;
       };
     };
