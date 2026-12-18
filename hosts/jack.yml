@@ -6,6 +6,11 @@ ssh_host_rsa_key: ENC[AES256_GCM,data:FhRf4To189N3wVKA7EQ+IYJJUVFj3ZzYnlKtEePs0C
 ssh_host_rsa_key.pub: ENC[AES256_GCM,data:/dpk7r9xXA7L4uWmKg7xKqkM7mY7q66/yb75F4W/iM4GOM2o5TZHX3iNAkCjr3fCkO9gHg6p9Ax8ulLvyAzwpx7LhFG+Vm4rqlXoQIWALSu/abE6I9mGH8Na2I2oF7EkpS59nogkNf/c/cFWG3b/8jMxvuajFgxJ+oi4tdV48nvOaZ4Dz3rOeLjwGrmCG+o5jvXPXXhDwF/z3xh6rLLZEaFrf42fagb2B5Li8vVjZ5J8tmsopIu/u4Bz4fUCO82778hisPKC3KEkNYUrpqPMrIMDigNXmxIoW2+P4NMP5RKkyy8rofKMZTWanexXPFnQHoyDfqbDTHhdX4IyPirQ4EJCQx9GPeJu8VX3scgQjcHG9c1y0C0KK+qt0qxT/SnekVs4g486A71nzUPKnTj4vwC6/3BF63coSQOeFDO3saVx8b7U7F4jNYGaNqPIGSWcScWfGb3y3H/o/w7utZwSwC6z0XT5PO4W4UChfQHVUk1knbIDIYLDL+eXfHD9f/NMkq3QJ8n8ULXD10pieIEt2yVjQqv5p8fV/leROQUHgqVI3BqyjqFOdgXq8MuvoYE78iNv72MvrimsNyOAGnnTY5v0z3nh5av3tVjEznWAm7PpEulIVyfS2Z0DAZmXjyA/2PzHmK7jcrlnfuzxz8PYJm1JRYmei02G9hPskPpO/ENi4g8EQWl3dpRQKCPs5CcnNDUN+iA1UZjQxmEKkDsKZ4qZNu/FGZPyMcbU/qWNEji0wyvNREDgxJIRR28l10HsSnS5Qw9ejabzVxcCX41WjWjrJWNZ9zuES+GAolH+ZefVZtA4Endr5Aq2BHUW1ZvJRhGRFNmgvYVUUz8+U4V9wJ+AYeK3Rh3aeUIKQ665rgCvB4BpA7Aipvb5qrf1i86FwBJHw85e36L1aPehXlufReYyPyY/oQPkYSYt+dd3TcWANFnO4XrirF1aiCiQSCS0lT01l/cF/DEfb712Jt4oyg==,iv:LeRuwe9juPrL4B3dF46VEDqIndqRKOx+Tb7DDDrWhlQ=,tag:4UoRJ1FL8GbrVWuQ0FnMUQ==,type:str]
 tinc-key: ENC[AES256_GCM,data:uhOT25hkwU7pH+rW2yioQ69nUQs/fzj6taOSp7GxhPHwCpfJLR9O2JZ6GzdjPryjb5x7rAQS/slVbWKUQRfHXdbETdQ+088lkqXgKgF7T95h8oJdaBPM1ZEK2+XpdCo3Dxj/32riwdCvhr9OYVZkQVjemhJdItJPR9ImMBSq6mt48B5OgLfCtBaOrpE1PcwfcHbw0ouA0bDUEoXwv56apWAncwwwubsfKf25hUvjvJk6lx1ZoRvmo4tIo1I7uzYKExqtEyE7o5c=,iv:ehYFTao7zNMqHYzhhTPyIW6Dz4BdFF68pN5SkmTwQq8=,tag:JqciHbjA6yjXXzejNx9TNg==,type:str]
 tinc-pubkey: ENC[AES256_GCM,data:hiS4i2Bko+xi2Pko3yl7AWsoxGnfqnfOUhwGmZqJKeFXseb9rkSpYNY7WsBsaYjlqeYsI9Bd05B1aWIWNK3Q,iv:STFocCgtnMkNqe4O93n9ZYwXr1YNS5F4CTkGRhg6tew=,tag:ItrPPbhZaGerJ7az/rJe0A==,type:str]
+k9-github-password: ENC[AES256_GCM,data:Ik/pg8BSL9p+uG3U25czvro8efEBflx9NmIsgeFwDA==,iv:ce+rzBfAS57FIyYuBRx6f1WFI1XflzlygaYlvBbNWc4=,tag:QhLl0WBFLagkvlS9pbpCFw==,type:str]
+k9-github-token: ENC[AES256_GCM,data:Wrq8/dsU+pNOq0r8/RlxHvR3gStCR8Y9P4igRztuX7hZR6L2uNumOQ==,iv:NDx8WGcsElHyQc4M09UVaezm7Mtsy5pLv2N57SNl4zY=,tag:0qUe7pt7wj8lRMXmXClqdw==,type:str]
+k9-slack-app-token: ENC[AES256_GCM,data:fyvqDW6gGAgmsZEInYwRgUvjh033gX/mHmgZOGN7iN39gMUfgHBKtb/EIPCTnLeaHj005EgGop86S9Wm39fYCTdnhKDNcCd/wYWMzRkjQaUCANYxRCi+z0hg+Ui5UvNIirs=,iv:YmL5b8ISGVBEaHwl61BRD96zuaVZgJeS8/jY6flV7gc=,tag:y9tk9Ucs6qMsLc4jA8Z0PA==,type:str]
+k9-slack-bot-token: ENC[AES256_GCM,data:vVFEF5ET/9J7TEa0T1+lQ+6Zk7ceew+2iofOE9ix/AgBUVKFAWn0KOzwDPoib8M7sNSswTGa4o3s,iv:uRuXhu0V4c52chLH5jzAUhT5ZOv77O3td9fm/UnrV/s=,tag:lxNukD4dwPQv4FK/+DWfOQ==,type:str]
+k9-grafana-token: ENC[AES256_GCM,data:G87OHFq5Z80+qpAAYab8JVZbOw1Dx40muMJAT8kE3+753dZx3OCC1oG6pDOBvA==,iv:iJTWQSam80QHooX9l05Fuh3EBX7PuvnvlxwBQdsOOHc=,tag:iBfPCHWLmwlgcbsONTt0xg==,type:str]
 sops:
     age:
         - enc: |
@@ -197,7 +202,7 @@ sops:
             YNIL64SP2AEKBc8cHv+42PsGLfeOMR34RsjX+cSP/uwPOtA42enjEA==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1qyhuqhu74g2nu7faydytlc3dw5lz2s3s4ddu8w3rjmv08mc6vdsq37cksf
-    lastmodified: "2026-08-16T14:09:44Z"
-    mac: ENC[AES256_GCM,data:XhVSG3lOCp9Q/1tz9qjLVwZiaPJikz/KsXNZgBC+FchNMv46QFy/h4IxEGM+wizSfgonB9DnmT048JO9xF26Hjd1nar5LqcLCGtQ38O+NC5gq8NWtmquKNQcHfx28aFzQYhYYsKAlZJM/qLZUijz3bBnGl5c7MYqUIM2eUcWb/s=,iv:wW3cU5yjCOtJjj5PH8+dEcXMFAp6mhskZpmY+oZSL/0=,tag:M1ET0gYDE9qiNBjLssuA+A==,type:str]
+    lastmodified: "2026-12-18T20:41:41Z"
+    mac: ENC[AES256_GCM,data:VoixQmUKyEn89ENFkzVt57HA3ULHz3sD1W0vqNGCaZ4WamqicyEbuUqOMYCbfBtkVks5+3oI2qKDQWpAigo4H+YWjrZ1IOx3pXvZRhldMHNUd83WleJRUg65ULVLHwquEC8pC8AkIHUDbDvSp8Sqq9GcuP783mW7Js37BkAsvEc=,iv:vX/uhpd6iSbRkqrgjttf9pyXS0nkhe+Lz/H86NY0wXY=,tag:sSV8JQzZ0QCC4wWsNPuL+A==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.11.0
