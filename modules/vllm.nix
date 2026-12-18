@@ -3,8 +3,8 @@
   # Runs as a Docker container because nixpkgs has no maintained CUDA-enabled
   # vLLM package. Qwen's FP8 checkpoint is an MoE with ~3B active parameters;
   # its weights take ~40GiB of the 48GB A40, while the 20GB n-gram table stays
-  # in host RAM. That leaves only ~2.5GiB for the KV cache, so the context is
-  # sized by vLLM (about 170k tokens, shared by all running requests).
+  # in host RAM. That leaves only ~2.5GiB of VRAM for the KV cache (about 170k
+  # tokens), so it lives in host RAM as well.
   # A third-party 4-bit pack would be faster and leave 20GB for KV, but did
   # worse than FP8 on a hard coding task.
   # Flags follow https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b, minus the
@@ -35,12 +35,15 @@
         "8000"
         "--max-model-len"
         "auto"
-        # The default of 256 needs more recurrent-state cache blocks than fit;
-        # with ~170k tokens of KV cache more than 8 parallel requests are moot.
+        # The default of 256 needs more recurrent-state cache blocks and
+        # per-request hot buffers than fit into the VRAM left over.
         "--max-num-seqs"
         "8"
         "--kv-cache-dtype"
         "fp8"
+        # KV cache in host RAM: 64GiB fit the full 1M context.
+        "--attention-config"
+        ''{"hisparse_config":{"auto_total_host_mem_gib":64}}''
         "--gpu-memory-utilization"
         "0.96"
         "--reasoning-parser"
