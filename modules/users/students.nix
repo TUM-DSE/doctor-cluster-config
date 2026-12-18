@@ -62,6 +62,10 @@ let
     "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIB2L5+55IgmPP3rw5XAbbQYAM1wHyDXhah2XBFq3krzWAAAACXNzaDpsb2dpbg==  sk-ssh-ed25519@openssh.com"
   ];
 
+  afinkKeys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKWapqXmGlat9HwEiGhdjQlritjlMT2qHinvh5QCL9Tk alexander.fink@tum.de"
+  ];
+
   extraGroups = [
     "wheel"
     "docker"
@@ -325,6 +329,20 @@ in
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG6Ct5l5K2BEABQlKheJETG9hIGFwVk3xlQqfGuqTyf0 firatkizilboga11@gmail.com"
       ];
       expires = "2027-01-31";
+    };
+    afink = {
+      isNormalUser = true;
+      home = "/home/afink";
+      inherit extraGroups;
+      shell = "/run/current-system/sw/bin/bash";
+      uid = 2802;
+      allowedHosts = [
+        "steve"
+        "vislor"
+        "eliza"
+      ];
+      openssh.authorizedKeys.keys = afinkKeys;
+      expires = "2027-06-30";
     };
   };
 
