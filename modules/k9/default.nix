@@ -61,11 +61,22 @@ in
     "k9-grafana-token"
   ] (_: { });
 
+  # hermes strips GH_TOKEN from the agent's shell, so gh gets a config file.
+  sops.templates."k9-gh-hosts.yml" = {
+    content = builtins.toJSON {
+      "github.com" = {
+        user = "tum-k9-bot";
+        oauth_token = config.sops.placeholder.k9-github-token;
+        git_protocol = "https";
+      };
+    };
+    owner = "k9";
+  };
+
   sops.templates."k9.env" = {
     content = ''
       SLACK_BOT_TOKEN=${config.sops.placeholder.k9-slack-bot-token}
       SLACK_APP_TOKEN=${config.sops.placeholder.k9-slack-app-token}
-      GH_TOKEN=${config.sops.placeholder.k9-github-token}
       GRAFANA_TOKEN=${config.sops.placeholder.k9-grafana-token}
     '';
     restartUnits = [ "container@k9.service" ];
@@ -78,7 +89,11 @@ in
   };
   users.groups.k9.gid = uid;
 
-  systemd.tmpfiles.rules = [ "d ${stateDir} 0750 k9 k9 -" ];
+  systemd.tmpfiles.rules = [
+    "d ${stateDir} 0750 k9 k9 -"
+    "d ${stateDir}/.config 0700 k9 k9 -"
+    "d ${stateDir}/.config/gh 0700 k9 k9 -"
+  ];
 
   containers.k9 = {
     autoStart = true;
@@ -90,6 +105,10 @@ in
       isReadOnly = false;
     };
 
+    bindMounts."${stateDir}/.config/gh/hosts.yml" = {
+      hostPath = config.sops.templates."k9-gh-hosts.yml".path;
+      isReadOnly = true;
+    };
     bindMounts."/run/k9.env" = {
       hostPath = config.sops.templates."k9.env".path;
       isReadOnly = true;
