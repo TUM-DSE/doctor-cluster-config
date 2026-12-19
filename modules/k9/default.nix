@@ -59,9 +59,10 @@ in
     "k9-slack-app-token"
     "k9-github-token"
     "k9-grafana-token"
+    "k9-nixbot-token"
   ] (_: { });
 
-  # hermes strips GH_TOKEN from the agent's shell, so gh gets a config file.
+  # hermes strips tokens from the agent's shell, so gh and nbo get config files.
   sops.templates."k9-gh-hosts.yml" = {
     content = builtins.toJSON {
       "github.com" = {
@@ -70,6 +71,14 @@ in
         git_protocol = "https";
       };
     };
+    owner = "k9";
+  };
+
+  sops.templates."k9-nixbot-hosts.toml" = {
+    content = ''
+      ["https://buildbot.dse.in.tum.de"]
+      token = "${config.sops.placeholder.k9-nixbot-token}"
+    '';
     owner = "k9";
   };
 
@@ -93,6 +102,7 @@ in
     "d ${stateDir} 0750 k9 k9 -"
     "d ${stateDir}/.config 0700 k9 k9 -"
     "d ${stateDir}/.config/gh 0700 k9 k9 -"
+    "d ${stateDir}/.config/nixbot 0700 k9 k9 -"
   ];
 
   containers.k9 = {
@@ -107,6 +117,10 @@ in
 
     bindMounts."${stateDir}/.config/gh/hosts.yml" = {
       hostPath = config.sops.templates."k9-gh-hosts.yml".path;
+      isReadOnly = true;
+    };
+    bindMounts."${stateDir}/.config/nixbot/hosts.toml" = {
+      hostPath = config.sops.templates."k9-nixbot-hosts.toml".path;
       isReadOnly = true;
     };
     bindMounts."/run/k9.env" = {
