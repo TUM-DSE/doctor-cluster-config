@@ -13,8 +13,6 @@
     };
   };
   config = {
-    # 26.11 flips the default to false; pin the current behaviour explicitly
-    # (silences the nixpkgs eval warning).
     boot.zfs.forceImportRoot = lib.mkDefault true;
     disko.devices = {
       disk = {

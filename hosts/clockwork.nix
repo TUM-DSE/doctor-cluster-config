@@ -66,8 +66,6 @@
     };
   };
 
-  # 26.11 flips the default to false; pin the current behaviour explicitly
-  # (silences the nixpkgs eval warning).
   boot.zfs.forceImportRoot = lib.mkDefault true;
 
   # Cap the ARC size to 2GiB max
