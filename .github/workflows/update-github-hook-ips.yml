@@ -1,0 +1,27 @@
+name: Update GitHub webhook IPs
+# modules/k9/github-webhook-proxy.nix only lets these addresses through.
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=modules/k9/github-hook-ips.json
+          gh api meta --jq .hooks | jq . > "$f"
+          jq -e 'length > 0' "$f"
+          if git diff --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "k9: update GitHub webhook IPs" "$f"
+          git push

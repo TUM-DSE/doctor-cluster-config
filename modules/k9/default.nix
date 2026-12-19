@@ -52,6 +52,62 @@ let
     "UT20LU6TC"
     "UTEQD7WBX"
   ];
+  # One route per X-GitHub-Event; `what` holds the text, `on` the number.
+  githubRoute = what: on: {
+    filters = [
+      {
+        field = "action";
+        "in" = [
+          "created"
+          "submitted"
+        ];
+      }
+      # Only people with rights on the repository may talk to K-9.
+      {
+        field = "${what}.author_association";
+        "in" = [
+          "OWNER"
+          "MEMBER"
+          "COLLABORATOR"
+        ];
+      }
+      {
+        field = "sender.login";
+        not_equals = "tum-k9-bot";
+      }
+      {
+        any = [
+          {
+            field = "${what}.body";
+            contains = "@tum-k9-bot";
+          }
+          {
+            field = "${on}.user.login";
+            equals = "tum-k9-bot";
+          }
+        ];
+      }
+    ];
+    prompt = ''
+      {sender.login} wrote on {repository.full_name}#{${on}.number} "{${on}.title}":
+      {${what}.html_url}
+
+      {${what}.body}
+
+      Your final answer is posted there as a comment, do not post it yourself.
+    '';
+    skills = [ "github-pr" ];
+    toolsets = [
+      "terminal"
+      "file"
+      "skills"
+    ];
+    deliver = "github_comment";
+    deliver_extra = {
+      repo = "{repository.full_name}";
+      pr_number = "{${on}.number}";
+    };
+  };
 in
 {
   sops.secrets = lib.genAttrs [
@@ -60,6 +116,7 @@ in
     "k9-github-token"
     "k9-grafana-token"
     "k9-nixbot-token"
+    "k9-webhook-secret"
   ] (_: { });
 
   # hermes strips tokens from the agent's shell, so gh and nbo get config files.
@@ -87,6 +144,7 @@ in
       SLACK_BOT_TOKEN=${config.sops.placeholder.k9-slack-bot-token}
       SLACK_APP_TOKEN=${config.sops.placeholder.k9-slack-app-token}
       GRAFANA_TOKEN=${config.sops.placeholder.k9-grafana-token}
+      WEBHOOK_SECRET=${config.sops.placeholder.k9-webhook-secret}
     '';
     restartUnits = [ "container@k9.service" ];
   };
@@ -97,6 +155,9 @@ in
     inherit uid;
   };
   users.groups.k9.gid = uid;
+
+  # GitHub webhooks, relayed by ./github-webhook-proxy.nix
+  networking.firewall.allowedTCPPorts = [ 8644 ];
 
   systemd.tmpfiles.rules = [
     "d ${stateDir} 0750 k9 k9 -"
@@ -182,6 +243,14 @@ in
           pkgs.writers.writeYAML "hermes-config.yaml" {
             platforms.slack.gateway_restart_notification = false;
             model.model = "qwen";
+            platforms.webhook = {
+              enabled = true;
+              extra.routes = {
+                github-issue_comment = githubRoute "comment" "issue";
+                github-pull_request_review_comment = githubRoute "comment" "pull_request";
+                github-pull_request_review = githubRoute "review" "pull_request";
+              };
+            };
             skills.external_dirs = [
               "${./skills}"
               "${pkgs.linkFarm "nixbot-skills" { nixbot-cli = "${inputs.nixbot}/nixbot_cli/skill"; }}"
