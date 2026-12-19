@@ -252,6 +252,7 @@ in
       uid = 2117;
       allowedHosts = [
         "xavier"
+        "clara"
       ];
       openssh.authorizedKeys.keys = christophKeys;
       expires = "2027-06-30";
