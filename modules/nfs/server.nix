@@ -130,6 +130,8 @@
         ExecStart = [
           # delete nfs backup server ip if present.
           "-${pkgs.iproute2}/bin/ip addr del 2a09:80c0:102::f000:1/64 dev ${config.services.nfs-server.interface}"
+          # a former backup server keeps dedup=on; live nfs writes should not pay for it.
+          "${pkgs.zfs}/bin/zfs set dedup=off nfs-home nfs-data"
           # add nfs server ip
           "-${pkgs.iproute2}/bin/ip addr add 2a09:80c0:102::f000:0/64 dev ${config.services.nfs-server.interface}"
         ];
