@@ -18,9 +18,9 @@
     in
     # linux 7.2 removed strncpy and renamed drm_atomic_state; community
     # patches from https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1224
-    # until an official release supports it.
+    # until we are on 595.112, which supports it.
     nvidia
-    // lib.optionalAttrs (lib.versionOlder nvidia.version "610.50") {
+    // lib.optionalAttrs (lib.versionOlder nvidia.version "595.112") {
       open = nvidia.open.overrideAttrs (old: {
         patches = (old.patches or [ ]) ++ [ ./linux-7.2.patch ];
       });

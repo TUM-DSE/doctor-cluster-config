@@ -3,6 +3,7 @@
     ../modules/nspawn-container.nix
     ../modules/borgbackup-repos
     ../modules/buildbot/reverse-proxy.nix
+    ../modules/k9/github-webhook-proxy.nix
     ../modules/monitoring/prometheus
     ../modules/monitoring/loki.nix
     ../modules/monitoring/telegraf.nix
@@ -10,6 +11,7 @@
     ../modules/monitoring/authelia.nix
     ../modules/nix-farm/authelia.nix
     ../modules/nix-farm/reverse-proxy.nix
+    ../modules/netboot
     # disabled for now since the download is gone
     #../modules/lrz-gitlab-classroom/frontend.nix
   ];

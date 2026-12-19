@@ -3,6 +3,7 @@
 import json
 import os
 import random
+import re
 import shlex
 import shutil
 import string
@@ -1041,6 +1042,12 @@ def add_server(c: Any, hostname: str) -> None:
     )
 
 
+def mgmt_hostname(hostname: str) -> str:
+    splits = hostname.split(".")
+    splits[0] = f"{splits[0]}-mgmt"
+    return ".".join(splits)
+
+
 def ipmitool(c: Any, host: str, cmd: str) -> subprocess.CompletedProcess:
     print(f"""ipmitool -I lanplus -H {host} -U ADMIN -P '{ipmi_password(c)}' {cmd}""")
     return c.run(
@@ -1067,12 +1074,6 @@ def ipmi_powerconsumption(c: Any) -> None:
     """
     Measure the power consumption of our servers via IPMI. Note that this does not include all servers.
     """
-
-    def mgmt_hostname(hostname: str) -> str:
-        splits = hostname.split(".")
-        splits[0] = f"{splits[0]}-mgmt"
-        hostname = ".".join(splits)
-        return hostname
 
     total = 0
     hosts = []
@@ -1150,6 +1151,102 @@ def ipmi_boot_pxe(c: Any, host: str = "") -> None:
     Set the next boot to pxe and reboot
     """
     ipmi_boot(c, host, "pxe")
+
+
+def ipxe_mac(mac: str) -> str:
+    """
+    Format a MAC address like iPXE's ${mac:hexhyp}, which is what
+    modules/netboot looks up.
+    """
+    digits = re.sub(r"[:.-]", "", mac).lower()
+    if not re.fullmatch(r"[0-9a-f]{12}", digits):
+        raise ValueError(f"not a MAC address: {mac!r}")
+    return "-".join(digits[i : i + 2] for i in range(0, 12, 2))
+
+
+def configured_mac(name: str) -> str:
+    res = subprocess.run(
+        [
+            "nix",
+            "eval",
+            "--json",
+            f"{ROOT}#nixosConfigurations.doctor.config.networking.doctorwho.hosts",
+            "--apply",
+            f'hosts: hosts."{name}".mac or null',
+        ],
+        check=True,
+        text=True,
+        stdout=subprocess.PIPE,
+    )
+    mac = json.loads(res.stdout)
+    if mac is None:
+        raise SystemExit(f"no mac for {name} in modules/hosts.nix, pass --mac")
+    return mac
+
+
+NETBOOT_ARMED = "/var/lib/netboot/armed"
+
+
+def netboot_server() -> DeployHost:
+    return DeployHost("doctor.r", user="root", port=2222)
+
+
+@task
+def netboot(c: Any, host: str, mac: str = "", ipmi: bool = True) -> None:
+    """
+    Boot a server into the NixOS installer: inv netboot --host amy.dos.cit.tum.de
+
+    The MAC of the booting NIC is taken from modules/hosts.nix unless --mac is
+    given. Use --no-ipmi to power cycle the machine yourself.
+    """
+    mac = ipxe_mac(mac or configured_mac(host.split(".")[0]))
+    marker = f"{NETBOOT_ARMED}/{mac}"
+    log = "/var/log/nginx/netboot.log"
+    server = netboot_server()
+
+    # Only requests logged after this point belong to this boot.
+    seen = int(
+        server.run(
+            f"touch {marker}; if [ -e {log} ]; then wc -l < {log}; else echo 0; fi",
+            stdout=subprocess.PIPE,
+        ).stdout
+    )
+    try:
+        if ipmi:
+            bmc = mgmt_hostname(host)
+            # without efiboot some BMCs switch the next boot to legacy BIOS
+            ipmitool(c, bmc, "chassis bootdev pxe options=efiboot")
+            ipmitool(c, bmc, "power cycle")
+        print(f"Waiting for {host} ({mac}) to fetch the installer, Ctrl-C to abort")
+        request = server.run(
+            f"while ! tail -n +{seen + 1} {log} 2>/dev/null"
+            f" | grep -m1 -F 'boot.ipxe?mac={mac} HTTP'; do sleep 2; done",
+            stdout=subprocess.PIPE,
+        ).stdout
+        print(f"{host} is booting the installer, once it is up: ssh root@{request.split()[0]}")
+    finally:
+        server.run(f"rm -f {marker}")
+
+
+@task
+def netboot_status(c: Any) -> None:
+    """
+    List the MAC addresses that get the installer on their next network boot
+    """
+    netboot_server().run(
+        f"find {NETBOOT_ARMED} -type f -printf '%f armed since %TF %TR\\n'"
+    )
+
+
+@task
+def netboot_disarm(c: Any, host: str = "", mac: str = "") -> None:
+    """
+    Stop offering the installer to a server, i.e. after an interrupted inv netboot
+    """
+    if not host and not mac:
+        raise SystemExit("pass --host or --mac")
+    mac = ipxe_mac(mac or configured_mac(host.split(".")[0]))
+    netboot_server().run(f"rm -fv {NETBOOT_ARMED}/{mac}")
 
 
 @task

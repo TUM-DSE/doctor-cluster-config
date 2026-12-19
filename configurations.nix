@@ -430,5 +430,18 @@ in
       inherit nixpkgs nixosSystem sops-nix inputs;
       pkgs = pkgs-aarch64-linux;
     };
+    # same installer as the iso, served by modules/netboot
+    netboot-installer-x86_64-linux = import ./pkgs/install-iso {
+      inherit nixpkgs nixosSystem sops-nix inputs;
+      pkgs = pkgs-x86_64-linux;
+      installer = "netboot/netboot-minimal.nix";
+      extraModules = [ ./modules/netboot/zfs.nix ];
+    };
+    netboot-installer-aarch64-linux = import ./pkgs/install-iso {
+      inherit nixpkgs nixosSystem sops-nix inputs;
+      pkgs = pkgs-aarch64-linux;
+      installer = "netboot/netboot-minimal.nix";
+      extraModules = [ ./modules/netboot/zfs.nix ];
+    };
   };
 }

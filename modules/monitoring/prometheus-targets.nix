@@ -40,7 +40,8 @@ in
         "clara"
         "dan"
         "doctor"
-        "donna"
+        # currently turned off (unreachable since 2026-11-23)
+        #"donna"
         "graham"
         "ian"
         "irene"

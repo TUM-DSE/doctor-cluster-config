@@ -22,11 +22,25 @@ let
     "container_name"
   ];
 
+  lokiOutput = {
+    name = "loki";
+    match = "journal";
+    uri = "/loki/api/v1/push";
+    labels = "job=systemd-journal";
+    label_keys = lib.concatMapStringsSep "," (k: "$" + k) labelKeys;
+    structured_metadata = lib.concatMapStringsSep "," (k: "${k}=$" + k) metadataKeys;
+    remove_keys = lib.concatStringsSep "," (labelKeys ++ metadataKeys);
+    line_format = "key_value";
+    drop_single_key = "on";
+    "storage.total_limit_size" = "256M";
+  };
+
 in
 {
   sops.secrets = lib.mkIf (config.users.withSops) {
     promtail-password = {};
     promtail-password.sopsFile = ./secrets.yml;
+    loki-doctor-password.sopsFile = ./secrets.yml;
   };
 
   services.fluent-bit = {
@@ -79,22 +93,20 @@ in
           }
         ];
         outputs = [
-          {
-            name = "loki";
-            match = "journal";
+          (lokiOutput // {
             host = "loki.r";
             port = 80;
-            uri = "/loki/api/v1/push";
             http_user = "promtail-doctor@thalheim.io";
             http_passwd = "\${LOKI_PASSWORD}";
-            labels = "job=systemd-journal";
-            label_keys = lib.concatMapStringsSep "," (k: "$" + k) labelKeys;
-            structured_metadata = lib.concatMapStringsSep "," (k: "${k}=$" + k) metadataKeys;
-            remove_keys = lib.concatStringsSep "," (labelKeys ++ metadataKeys);
-            line_format = "key_value";
-            drop_single_key = "on";
-            "storage.total_limit_size" = "256M";
-          }
+          })
+          # Second copy for the chair's own Loki, which grafana.dos.cit.tum.de reads.
+          (lokiOutput // {
+            host = "loki.dse.in.tum.de";
+            port = 443;
+            tls = "on";
+            http_user = "promtail";
+            http_passwd = "\${LOKI_DOCTOR_PASSWORD}";
+          })
         ];
       };
     };
@@ -107,13 +119,18 @@ in
       RuntimeMaxSec = "1d";
       StateDirectory = "fluent-bit";
       RuntimeDirectory = "fluent-bit";
-      LoadCredential = "loki-password:${passwordFile}";
+      LoadCredential = [
+        "loki-password:${passwordFile}"
+        "loki-doctor-password:${config.sops.secrets.loki-doctor-password.path}"
+      ];
       EnvironmentFile = "-/run/fluent-bit/env";
     };
     preStart = ''
       umask 0077
       printf 'LOKI_PASSWORD=%s\n' "$(cat "$CREDENTIALS_DIRECTORY/loki-password")" \
         > /run/fluent-bit/env
+      printf 'LOKI_DOCTOR_PASSWORD=%s\n' "$(cat "$CREDENTIALS_DIRECTORY/loki-doctor-password")" \
+        >> /run/fluent-bit/env
     '';
   };
 }

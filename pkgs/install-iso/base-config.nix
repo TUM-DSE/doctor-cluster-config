@@ -5,6 +5,9 @@
 }: {
   system.stateVersion = config.system.nixos.release;
 
+  # mkDefault so the netboot installer module's explicit false still wins.
+  boot.zfs.forceImportRoot = lib.mkDefault true;
+
   networking.firewall.enable = false;
 
   networking.usePredictableInterfaceNames = false;
@@ -59,6 +62,7 @@
 
   imports = [
     ../../modules/users
+    ../../modules/serial-log
   ];
 
   sops.defaultSopsFile = ./secrets.yml;

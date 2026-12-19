@@ -41,7 +41,6 @@
     nix-fast-build.url = "github:Mic92/nix-fast-build";
     nix-fast-build.inputs.nixpkgs.follows = "nixpkgs";
     nix-fast-build.inputs.flake-parts.follows = "flake-parts";
-    nix-fast-build.inputs.treefmt-nix.follows = "treefmt-nix";
 
     nixos-generators = {
       url = "github:nix-community/nixos-generators";
@@ -91,6 +90,10 @@
     zfs-dedup.url = "github:Mic92/zfs-dedup";
     zfs-dedup.inputs.nixpkgs.follows = "nixpkgs";
     zfs-dedup.inputs.treefmt-nix.follows = "treefmt-nix";
+
+    llm-agents.url = "github:numtide/llm-agents.nix";
+    # needs nixpkgs-unstable
+    llm-agents.inputs.flake-parts.follows = "flake-parts";
 
     fast-nix-gc.url = "github:Mic92/fast-nix-gc";
     fast-nix-gc.inputs.nixpkgs.follows = "nixpkgs";
@@ -142,6 +145,7 @@
                   "eliza"
                   "joy"
                   "install-iso-aarch64-linux"
+                  "netboot-installer-aarch64-linux"
                 ];
                 machinesPerSystem = {
                   inherit aarch64-linux;
@@ -239,8 +243,11 @@
                       }
                     ];
                 };
+                nixosTests = lib.optionalAttrs (system == "x86_64-linux") {
+                  netboot = pkgs.testers.runNixOSTest (import ./modules/netboot/test.nix { inherit self; });
+                };
               in
-              nixosMachines // devShells // homeManager // flakeInputs // crossToolchains;
+              nixosMachines // devShells // homeManager // flakeInputs // crossToolchains // nixosTests;
           };
       }
     )).config.flake;
