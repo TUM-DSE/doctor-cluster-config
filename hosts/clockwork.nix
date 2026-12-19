@@ -66,6 +66,8 @@
     };
   };
 
+  boot.zfs.forceImportRoot = lib.mkDefault true;
+
   # Cap the ARC size to 2GiB max
   boot.kernelParams = [ "zfs.zfs_arc_max=${toString (2 * 1024 * 1024 * 1024)}" ];
 

@@ -564,10 +564,10 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795079266,
-        "narHash": "sha256-HaCxE8tvv1VsoBDQvF0Z17FOVt8UAvXjXbFXPYXlTJU=",
+        "lastModified": 1797656327,
+        "narHash": "sha256-iN/0jXsJEnBMNEzgdiV9nJgooOCjfrsxNLHvjy1H3Uw=",
         "ref": "nixos-26.05-backports",
-        "rev": "5da89f06a44c2b69d1eb62277af90d8a04c16b69",
+        "rev": "f05db542c7f82a8fc4b8f80cecdc450ea58bfb93",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/TUM-DSE/nixpkgs.git"

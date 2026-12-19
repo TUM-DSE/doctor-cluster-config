@@ -13,6 +13,7 @@
     };
   };
   config = {
+    boot.zfs.forceImportRoot = lib.mkDefault true;
     disko.devices = {
       disk = {
         vdb = {
