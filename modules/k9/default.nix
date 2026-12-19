@@ -11,6 +11,12 @@ let
   hermes = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hermes-agent;
   stateDir = "/var/lib/k9";
   uid = 850;
+  # Replace with the real ID once the #applications channel exists.
+  applicationsChannelId = "C0APPLICATIONS_PLACEHOLDER";
+  applicationsConfig = {
+    model.model = "qwen";
+    platform_toolsets.slack = [ "file" ];
+  };
   # Slack IDs of the members of #general-private
   chairMembers = [
     "U012SB3TC6T"
@@ -242,6 +248,8 @@ in
         "L+ ${stateDir}/.hermes/config.yaml - - - - ${
           pkgs.writers.writeYAML "hermes-config.yaml" {
             platforms.slack.gateway_restart_notification = false;
+            # Forwarded applications wake the bot without an @mention.
+            platforms.slack.extra.free_response_channels = [ applicationsChannelId ];
             model.model = "qwen";
             platforms.webhook = {
               enabled = true;
@@ -255,8 +263,19 @@ in
               "${./skills}"
               "${pkgs.linkFarm "nixbot-skills" { nixbot-cli = "${inputs.nixbot}/nixbot_cli/skill"; }}"
             ];
+            gateway.multiplex_profiles = true;
+            profile_routes = [ {
+              platform = "slack";
+              profile = "applications";
+              chat_id = applicationsChannelId;
+            } ];
           }
         }"
+        "d ${stateDir}/.hermes/profiles/applications 0750 k9 k9 -"
+        "L+ ${stateDir}/.hermes/profiles/applications/config.yaml - - - - ${
+          pkgs.writers.writeYAML "applications-config.yaml" applicationsConfig
+        }"
+        "L+ ${stateDir}/.hermes/profiles/applications/SOUL.md - - - - ${./SOUL-applications.md}"
       ];
 
       systemd.services.hermes = {
