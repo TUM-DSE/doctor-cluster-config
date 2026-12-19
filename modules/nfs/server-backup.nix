@@ -19,6 +19,11 @@
 
           "${pkgs.zfs}/bin/zfs allow syncoid compression,create,destroy,mount,mountpoint,receive,rollback,send,snapshot,bookmark,hold nfs-home"
           "${pkgs.zfs}/bin/zfs allow syncoid compression,create,destroy,mount,mountpoint,receive,rollback,send,snapshot,bookmark,hold nfs-data"
+          # zfs send expands the block clones zfs-dedup creates on the server,
+          # so the backup only fits if it deduplicates what it receives.
+          "${pkgs.zfs}/bin/zpool set feature@fast_dedup=enabled nfs-home"
+          "${pkgs.zfs}/bin/zpool set feature@fast_dedup=enabled nfs-data"
+          "${pkgs.zfs}/bin/zfs set dedup=on nfs-home nfs-data"
           # when switching out nfs server and server backup, we want telegraf no
           # longer to serve stale monitoring files.
           "${pkgs.coreutils}/bin/rm -rf /var/log/telegraf/syncoid-home /var/log/telegraf/syncoid-share"
