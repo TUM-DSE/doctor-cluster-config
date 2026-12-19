@@ -37,7 +37,9 @@ in
   );
 
   hardware.asahi.peripheralFirmwareDirectory = builtins.toString (
-    pkgs.runCommand "all_firmware" { } ''
+    pkgs.runCommand "all_firmware" {
+      nativeBuildInputs = [ pkgs.asahi-fwextract ];
+    } ''
       mkdir -p $out
       cp ${
         (pkgs.fetchurl {
@@ -52,6 +54,11 @@ in
         })
       } $out/kernelcache.release.mac13g.gz
       gzip -d $out/kernelcache.release.mac13g.gz
+      # nixos-apple-silicon 2026-07-30 expects a prebuilt firmware.cpio
+      # (vendorfw layout) in this directory instead of extracting the legacy
+      # tarball itself. Run the same asahi-fwextract conversion the module
+      # used to do, so the resulting firmware files stay unchanged.
+      asahi-fwextract $out $out
     ''
   );
 
