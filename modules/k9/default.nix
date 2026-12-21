@@ -243,6 +243,9 @@ in
           pkgs.writers.writeYAML "hermes-config.yaml" {
             platforms.slack.gateway_restart_notification = false;
             model.model = "qwen";
+            # vLLM needs several minutes to load the model after a reboot;
+            # the default 5 recovery cycles (~4 min) give up too early.
+            agent.auto_recovery_cycles = 12;
             platforms.webhook = {
               enabled = true;
               extra.routes = {
