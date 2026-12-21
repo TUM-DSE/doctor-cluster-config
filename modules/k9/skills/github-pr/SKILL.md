@@ -12,7 +12,8 @@ metadata:
 
 `gh` and git are authenticated as `tum-k9-bot`. The account has
 no rights on anybody's repositories, so every change goes through a fork.
-The token only covers public repositories.
+The token has the `repo`, `workflow` and `read:org` scopes, so a push may carry upstream
+commits that touch `.github/workflows` and `gh repo sync` works on the fork.
 
 ```bash
 cd ~/src 2>/dev/null || mkdir -p ~/src && cd ~/src
