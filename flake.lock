@@ -563,17 +563,17 @@
       "locked": {
         "lastModified": 1797874987,
         "narHash": "sha256-H8Yg/HLBmzACcu8EXilhW4W428yHDcHMiDfDGQHBcmw=",
-        "ref": "nixos-26.05-backports-20261221",
+        "ref": "nixos-26.05-backports",
         "rev": "6447d6de686c91a7aeca7f4f95f1cca69622d091",
         "shallow": true,
         "type": "git",
-        "url": "https://github.com/tum-k9-bot/nixpkgs.git"
+        "url": "https://github.com/TUM-DSE/nixpkgs.git"
       },
       "original": {
-        "ref": "nixos-26.05-backports-20261221",
+        "ref": "nixos-26.05-backports",
         "shallow": true,
         "type": "git",
-        "url": "https://github.com/tum-k9-bot/nixpkgs.git"
+        "url": "https://github.com/TUM-DSE/nixpkgs.git"
       }
     },
     "root": {
