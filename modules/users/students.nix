@@ -151,7 +151,7 @@ in
       expires = "2027-05-31";
     };
 
-    # Senad Lemes, DB chair student working w/ Dimitris (can be removed after December 2026)
+    # Senad Lemes, DB chair student working w/ Dimitris (can be removed after February 2027)
     senad = {
       isNormalUser = true;
       home = "/home/senad";
@@ -165,7 +165,7 @@ in
         "steve"
       ];
       openssh.authorizedKeys.keys = senadKeys;
-      expires = "2026-12-31";
+      expires = "2027-02-28";
     };
 
     # Diego Lopez, GR w/ Aleksandra (can be removed after Feb 2027)
