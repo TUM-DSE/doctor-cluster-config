@@ -16,14 +16,6 @@ let
       example = "2026-10-01";
       description = "Skip ${what} until this date (YYYY-MM-DD, exclusive). Leave a comment saying why.";
     };
-  pausedUntil =
-    date:
-    lib.optionalString (date != null) ''
-      if [[ "$(date +%F)" < "${date}" ]]; then
-        echo "paused until ${date} by the host configuration, skipping"
-        exit 0
-      fi
-    '';
 in
 {
   options.dse = {
@@ -47,25 +39,14 @@ in
         config.systemd.package
         pkgs.coreutils
         pkgs.curl
+        pkgs.util-linux
       ];
-      # nixbot publishes under checks.<buildPlatform.system>, not the runtime arch.
-      script = ''
-        set -euo pipefail
-        ${pausedUntil config.dse.autoUpgrade.pauseUntil}
-        hostname=$(uname -n)
-        p=$(curl -fsSL "https://buildbot.dse.in.tum.de/nix-outputs/github/TUM-DSE/doctor-cluster-config/master/checks.${pkgs.stdenv.buildPlatform.system}.nixos-$hostname")
-
-        if [[ "$(readlink /run/current-system)" == "$p" ]]; then
-          echo "Already at $p, nothing to do"
-          exit 0
-        fi
-
-        echo "Updating to $p"
-        nix-store --option narinfo-cache-negative-ttl 0 --realise "$p"
-        nix-env --profile /nix/var/nix/profiles/system --set "$p"
-
-        /nix/var/nix/profiles/system/bin/switch-to-configuration switch
-      '';
+      environment = {
+        PAUSE_UNTIL = config.dse.autoUpgrade.pauseUntil;
+        # nixbot publishes under checks.<buildPlatform.system>, not the runtime arch.
+        NIX_SYSTEM = pkgs.stdenv.buildPlatform.system;
+      };
+      script = builtins.readFile ./auto-upgrade.sh;
     };
 
     systemd.timers.auto-upgrade = {
@@ -76,7 +57,7 @@ in
       };
     };
 
-    # Reboot on the last Saturday of each month if kernel changed
+    # Reboot on the last Saturday of each month if kernel or nvidia driver changed
     systemd.timers.auto-reboot.timerConfig.RandomizedDelaySec = 60 * 20;
 
     systemd.services.auto-reboot = {
@@ -86,18 +67,8 @@ in
         pkgs.util-linux
       ];
       startAt = "Sat *-*~07/1"; # Last Saturday of the month
-      script = ''
-        ${pausedUntil config.dse.autoReboot.pauseUntil}
-        booted="$(readlink /run/booted-system/{initrd,kernel,kernel-modules})"
-        built="$(readlink /nix/var/nix/profiles/system/{initrd,kernel,kernel-modules})"
-        if [ "''${booted}" = "''${built}" ]; then
-          echo "No kernel update... skipping reboot"
-        else
-          # reboot in 24 hours
-          msg=$(shutdown -r +${toString (60 * 24)} 2>&1)
-          echo "$msg" | wall
-        fi
-      '';
+      environment.PAUSE_UNTIL = config.dse.autoReboot.pauseUntil;
+      script = builtins.readFile ./auto-reboot.sh;
     };
 
     assertions =
