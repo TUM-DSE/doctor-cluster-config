@@ -7,10 +7,17 @@
     ../modules/dpdk.nix
     ../modules/vllm.nix
     ../modules/k9
+    ../modules/litellm.nix
   ];
 
 
   networking.hostName = "jack";
+
+  # The A40 is used for senad's benchmarks: keep vLLM masked and avoid upgrades
+  # and reboots, as a docker restart would kill the benchmark container.
+  systemd.services.docker-vllm.enable = false;
+  dse.autoUpgrade.pauseUntil = "2027-01-07";
+  dse.autoReboot.pauseUntil = "2027-01-07";
 
   simd.arch = "icelake-server";
 

@@ -3,23 +3,30 @@
   imports = [
     ../modules/hardware/poweredge7625.nix
     ../modules/nfs/client.nix
-    # jamie alternates between two lanes (patrick, Wallet-GPU):
-    #  - CoCo/veritas: SVSM host kernel 6.11-vc, no host nvidia driver
-    #  - native GPU:   amd_sev_snp.nix + ../modules/nvidia (6.11-vc
-    #                  breaks cuInit)
-    # Flip these three lines, do not deploy from an old checkout.
-    #../modules/amd_sev_snp.nix
+    # SVSM host kernel for the CoCo/veritas experiments. CUDA on the host works
+    # with it as long as the H100 is not in Confidential Compute mode.
+    # Do not deploy from an old checkout.
     ../modules/amd_sev_svsm.nix
-    #../modules/nvidia
+    ../modules/nvidia
+    ../modules/vllm.nix
     ../modules/vfio/iommu-amd.nix
 
     ../modules/kata-container
     ../modules/tribuchet
   ];
 
-  # H100 runs in Confidential Compute mode for SEV-SNP passthrough; the host
-  # driver cannot initialize it, so CDI generation fails and breaks activation.
-  hardware.nvidia-container-toolkit.enable = false;
+  # Started on demand with `systemctl start docker-vllm`, so that the H100 stays
+  # available for passthrough to confidential VMs.
+  dse.vllm = {
+    autoStart = false;
+    gpuMemoryUtilization = "0.90";
+    maxNumSeqs = 64;
+    hostKvCacheGiB = null;
+    # Linux 6.11 cannot pin more than 2GB at once, fixed in 6.12 by
+    # 94efde1d1539 ("mm/gup: avoid an unnecessary allocation call for
+    # FOLL_LONGTERM cases").
+    ngramTableInVram = true;
+  };
 
   simd.arch = "znver4";
 
