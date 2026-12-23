@@ -6,7 +6,7 @@
   ...
 }:
 # K-9: a Hermes agent answering in the chair's Slack, backed by the Qwen
-# served on this host (see ./vllm.nix).
+# behind the LiteLLM on this host (see ../litellm).
 let
   hermes = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hermes-agent;
   stateDir = "/var/lib/k9";
@@ -145,6 +145,7 @@ in
       SLACK_APP_TOKEN=${config.sops.placeholder.k9-slack-app-token}
       GRAFANA_TOKEN=${config.sops.placeholder.k9-grafana-token}
       WEBHOOK_SECRET=${config.sops.placeholder.k9-webhook-secret}
+      LITELLM_API_KEY=${config.sops.placeholder.litellm-k9-key}
     '';
     restartUnits = [ "container@k9.service" ];
   };
@@ -168,7 +169,7 @@ in
 
   containers.k9 = {
     autoStart = true;
-    # vLLM listens on the host's loopback
+    # LiteLLM listens on the host's loopback
     privateNetwork = false;
 
     bindMounts.${stateDir} = {
@@ -242,7 +243,19 @@ in
         "L+ ${stateDir}/.hermes/config.yaml - - - - ${
           pkgs.writers.writeYAML "hermes-config.yaml" {
             platforms.slack.gateway_restart_notification = false;
-            model.model = "qwen";
+            model = {
+              default = "qwen";
+              provider = "litellm";
+              # LiteLLM does not report the context size and hermes would
+              # assume 128k.
+              context_length = 1048576;
+            };
+            providers.litellm = {
+              base_url = "http://[::1]:4000/v1";
+              key_env = "LITELLM_API_KEY";
+              # Keeps a conversation on the host that has it in its KV cache.
+              session_affinity_header = "x-litellm-session-id";
+            };
             # vLLM needs several minutes to load the model after a reboot;
             # the default 5 recovery cycles (~4 min) give up too early.
             agent.auto_recovery_cycles = 12;
@@ -276,13 +289,6 @@ in
           NIX_REMOTE = "daemon";
           HOME = stateDir;
           HERMES_HOME = "${stateDir}/.hermes";
-          HERMES_INFERENCE_PROVIDER = "vllm";
-          CUSTOM_BASE_URL = "http://[::1]:8000/v1";
-          # hermes only sends OPENAI_API_KEY to the host named here.
-          OPENAI_BASE_URL = "http://[::1]:8000/v1";
-          # vLLM runs without authentication
-          OPENAI_API_KEY = "none";
-          HERMES_MODEL = "qwen";
           GRAFANA_URL = "https://grafana.dos.cit.tum.de";
           NIXBOT_URL = "https://buildbot.dse.in.tum.de";
           # #social-servers

@@ -66,6 +66,9 @@ let
       # farm workers push their build outputs to niks3 with the api token
       "modules/niks3/secrets.yml$" = [ "nixcache" "graham" "irene" "polly" "eliza" "yasmin" "steve" "xavier" ];
       "modules/monitoring/secrets.yml$" = [ "doctor" ];
+      "modules/litellm/secrets.yml$" = [ "jack" ];
+      "modules/llm-keys/secrets.yml$" = [ "doctor" "jack" ];
+      "modules/vllm-secrets.yml$" = [ "jack" "jamie" "steve" ];
 
       "modules/users/xrdp-passwords.yml$" = [
         "amy"

@@ -35,6 +35,10 @@ in
   };
 
   config = {
+    # Shared with LiteLLM, so that people have to go through it.
+    sops.secrets.vllm-api-key.sopsFile = ./vllm-secrets.yml;
+    sops.templates."vllm.env".content = "VLLM_API_KEY=${config.sops.placeholder.vllm-api-key}";
+
     # Serve Qwen4-35B-A3B via vLLM's OpenAI-compatible API.
     # Runs as a Docker container because nixpkgs has no maintained CUDA-enabled
     # vLLM package. Qwen's FP8 checkpoint is an MoE with ~3B active parameters;
@@ -53,6 +57,7 @@ in
         # yet, so pin the nightly that was tested on jack (0.36.0rc1.dev97).
         image = "vllm/vllm-openai@sha256:4ecad8240f9038c6c582579945250829939701086b1196f28b752e771b4d3d42";
         environment.VLLM_USE_RUST_FRONTEND = "1";
+        environmentFiles = [ config.sops.templates."vllm.env".path ];
         cmd = [
           "--model"
           "Qwen/Qwen4-35B-A3B-FP8"
