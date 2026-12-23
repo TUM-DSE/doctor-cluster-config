@@ -243,6 +243,7 @@
                     ];
                 };
                 nixosTests = lib.optionalAttrs (system == "x86_64-linux") {
+                  litellm = pkgs.testers.runNixOSTest ./modules/litellm/test.nix;
                   netboot = pkgs.testers.runNixOSTest (import ./modules/netboot/test.nix { inherit self; });
                 };
               in
