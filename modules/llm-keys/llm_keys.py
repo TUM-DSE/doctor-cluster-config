@@ -22,6 +22,7 @@ from typing import Any
 
 NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}")
 MAX_BODY = 4096
+DOCS_URL = "https://github.com/TUM-DSE/doctor-cluster-config/blob/master/docs/llm.md"
 
 STYLE = """
 :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
@@ -129,6 +130,28 @@ class KeyStore:
         self._call("/key/delete", {"keys": [token]})
 
 
+def pi_config(config: Config) -> str:
+    model = {
+        "id": config.models[0],
+        "name": "Qwen 4 (DSE)",
+        "contextWindow": 1048576,
+        "reasoning": True,
+        "input": ["text", "image"],
+        "compat": {
+            "supportsDeveloperRole": False,
+            "thinkingFormat": "qwen-chat-template",
+            "reasoningEffortMap": {"minimal": "low", "medium": "high"},
+        },
+    }
+    provider = {
+        "baseUrl": f"{config.public_url}/v1",
+        "api": "openai-completions",
+        "apiKey": "sk-...",
+        "models": [model],
+    }
+    return json.dumps({"providers": {"dse": provider}}, indent=2)
+
+
 def render(
     config: Config,
     user: str,
@@ -163,11 +186,17 @@ def render(
 placeholder="laptop"></label> <button>Create</button></form>
 <p>Up to {config.max_keys} keys. They work for as long as you have a chair account.</p>
 <h2>Usage</h2>
+<p>More in the <a href="{DOCS_URL}">documentation</a>.</p>
+<h3>curl</h3>
 <pre>export OPENAI_BASE_URL={esc(config.public_url)}/v1
 export OPENAI_API_KEY=sk-...
 curl $OPENAI_BASE_URL/chat/completions -H "Authorization: Bearer $OPENAI_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{{"model": "{model}", "messages": [{{"role": "user", "content": "Hi"}}]}}'</pre>
+<h3>pi</h3>
+<p>Put this into <code>~/.pi/agent/models.json</code>, then run
+<code>pi --provider dse --model {model}</code>:</p>
+<pre>{esc(pi_config(config))}</pre>
 </body></html>"""
 
 

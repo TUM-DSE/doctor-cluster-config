@@ -106,6 +106,11 @@ Graham runs the nixbot CI service (doctor reverse-proxies it; eliza is an aarch6
 See [nixbot.md](./nixbot.md) for documentation on how to add repositories and checks.
 nixbot builds in the [build farm](./nix-farm.md), which you can also use from your laptop.
 
+# LLMs
+
+- [LLMs on our GPUs](./llm.md): API keys, and how to use them with pi
+- [K-9](./k9.md): the bot in Slack and on GitHub that knows our servers
+
 - [astrid](./hosts/astrid.md)
 - [dan](./hosts/dan.md), nfs backup
 - [mickey](./hosts/mickey.md), nfs primary
