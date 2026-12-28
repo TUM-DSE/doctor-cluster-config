@@ -749,17 +749,14 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1789937010,
-        "narHash": "sha256-JRCK0iDoJUYYk+pLpHKXhQo3aHkLJol4O4ZY+HPmpNA=",
+        "lastModified": 1796123009,
+        "narHash": "sha256-HzGSIiEqDAr5Lt7/0dEFGzpVijJrBGOcea9BQWI0FGc=",
         "owner": "Mic92",
         "repo": "zfs-dedup",
-        "rev": "5020b6a3dd595da320220047d8d9eef0b055f19b",
+        "rev": "5bd801b12d90efe750442ea476e702c1e511f8d5",
         "type": "github"
       },
       "original": {
