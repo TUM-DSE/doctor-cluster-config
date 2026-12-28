@@ -578,19 +578,19 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797874987,
-        "narHash": "sha256-H8Yg/HLBmzACcu8EXilhW4W428yHDcHMiDfDGQHBcmw=",
-        "ref": "nixos-26.05-backports",
-        "rev": "6447d6de686c91a7aeca7f4f95f1cca69622d091",
+        "lastModified": 1798444909,
+        "narHash": "sha256-n0OfnOjlJO1VkKT4dc1nHlzcTBUNK7sHCV8xlTH9thU=",
+        "ref": "nixos-26.05-backports-20261228",
+        "rev": "9cbe23d8b165b1ad0294d83ef2fa5fa2bc610923",
         "shallow": true,
         "type": "git",
-        "url": "https://github.com/TUM-DSE/nixpkgs.git"
+        "url": "https://github.com/tum-k9-bot/nixpkgs.git"
       },
       "original": {
-        "ref": "nixos-26.05-backports",
+        "ref": "nixos-26.05-backports-20261228",
         "shallow": true,
         "type": "git",
-        "url": "https://github.com/TUM-DSE/nixpkgs.git"
+        "url": "https://github.com/tum-k9-bot/nixpkgs.git"
       }
     },
     "root": {
