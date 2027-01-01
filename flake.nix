@@ -89,7 +89,6 @@
 
     zfs-dedup.url = "github:Mic92/zfs-dedup";
     zfs-dedup.inputs.nixpkgs.follows = "nixpkgs";
-    zfs-dedup.inputs.treefmt-nix.follows = "treefmt-nix";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
     # needs nixpkgs-unstable
