@@ -6,9 +6,7 @@
 }:
 {
   services.postgresql.enable = true;
-  # Keep the current major version until the data directory has been migrated
-  # with upgrade-pg-cluster below. Bump this to postgresql_18 afterwards.
-  services.postgresql.package = pkgs.postgresql_14;
+  services.postgresql.package = pkgs.postgresql_18;
   services.postgresqlBackup.enable = true;
 
   environment.systemPackages = [
