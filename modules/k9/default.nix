@@ -259,6 +259,7 @@ in
             # vLLM needs several minutes to load the model after a reboot;
             # the default 5 recovery cycles (~4 min) give up too early.
             agent.auto_recovery_cycles = 12;
+            onboarding.seen.busy_input_prompt = true;
             platforms.webhook = {
               enabled = true;
               extra.routes = {
