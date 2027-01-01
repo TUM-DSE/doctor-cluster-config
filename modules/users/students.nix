@@ -1,11 +1,5 @@
 { ... }:
 let
-  christianKKeys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFfke0RoVMEtj0XjxdjatQgz0RQxs7gaGSgM2OoGBemO chris@deskpin"
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL7ghrJVl24UkfnyNOz21jbmrnPImp3+UR4/p2xymbnl chris@deskpin"
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDwlqdl/70dJ1ABKwLEdLB6/RDpfE4RVaB+xL3YJ1v3+ chris@kingpin"
-  ];
-
   florianDKeys = [
     "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCzBXMrJs0r2uxG+LvG3gRf5hvMWlnW7x1A2klk+AfcyqTSWvVty51QaIcx9ioeJrS35Ohl9BCvwgKchCWHrHGMKCCgy5ghKZoRVPLeAa6R4lTK25p0rOu/3DkY0wm97/IVWP9GKhT0Ifyix6o9HNutHsP7s5TTVwr2ys4v1LtOareZDTtTOE44mvD9ECisVNSIcXHlnYQO8SAQ7HLJ/fZio577BXvgPVHq6OgVzypXeIYUEW1EAN/1c6pgUhIhZ0Nh38p2Owo1C84UyIdKZ6z5gS2xfi/9mXoxd71lZe68+LjKJvatfXdLI0tCNXO/aSZoIOg6l5+OYfnZPF8nqqmd D073556@WDFN34367251A"
   ];
@@ -81,24 +75,6 @@ in
   # for new students please use a uid in the range between 2000-3000
   # You can set `users.users.<name>.allowedHosts` to restrict access to certain machines.
   users.users = {
-    # Christian Krinitsin, GR student with Theofilos.
-    christianK = {
-      isNormalUser = true;
-      home = "/home/christianK";
-      inherit extraGroups;
-      shell = "/run/current-system/sw/bin/bash";
-      uid = 2076;
-      allowedHosts = [
-        "yasmin"
-        "graham"
-        "jamie"
-        "eliza"
-        "ian"
-      ];
-      openssh.authorizedKeys.keys = christianKKeys;
-      expires = "2026-12-31";
-    };
-
     # DB chair PhD working on compiler stuff. Uses the Risc V board for experiments
     # Ask Ilya before removing :pray:
     florianD = {
@@ -458,6 +434,7 @@ in
     "marc"
     "martinLi"
     "jakub"
+    "christianK"
   ];
 
 }
