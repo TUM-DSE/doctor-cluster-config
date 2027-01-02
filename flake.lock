@@ -229,16 +229,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1794251182,
-        "narHash": "sha256-R2sZBXiOJo3HAnvTiVkbbHDJy//JMlAwUKEiPbfqPXk=",
+        "lastModified": 1798732879,
+        "narHash": "sha256-KfJZkyUMtOu1ktSzQ5/lIkfHbPC+oCgNRpyiIbhRy8c=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "6eb2d33d1d0c95a37ef6443c88e6c1686012ee8b",
+        "rev": "0a8b6a3c81b1f10d5a1647229df97e0fbf57a421",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "ref": "release-26.05",
+        "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
       }
@@ -578,16 +578,16 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1798444909,
-        "narHash": "sha256-n0OfnOjlJO1VkKT4dc1nHlzcTBUNK7sHCV8xlTH9thU=",
-        "ref": "nixos-26.05-backports",
-        "rev": "9cbe23d8b165b1ad0294d83ef2fa5fa2bc610923",
+        "lastModified": 1798878603,
+        "narHash": "sha256-AW5yytVB/0RBw3Jqp+BgcFcgcqWIht5DeIaLkrJ5iiM=",
+        "ref": "nixos-26.11-backports",
+        "rev": "192f816ac2d7d81fb65424a00bdad29617e67a43",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/TUM-DSE/nixpkgs.git"
       },
       "original": {
-        "ref": "nixos-26.05-backports",
+        "ref": "nixos-26.11-backports",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/TUM-DSE/nixpkgs.git"

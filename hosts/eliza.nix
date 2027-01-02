@@ -24,7 +24,5 @@
       value = "8192";
     }
   ];
-  systemd.user.extraConfig = ''
-    DefaultLimitNOFILE=8192
-  '';
+  systemd.user.settings.Manager.DefaultLimitNOFILE = 8192;
 }

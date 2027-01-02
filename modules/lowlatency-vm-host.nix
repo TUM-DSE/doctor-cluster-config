@@ -21,8 +21,5 @@
   ];
 
   systemd.settings.Manager.CPUAffinity = "0-7";
-  systemd.user.extraConfig = ''
-    [Manager]
-    CPUAffinity=0-7
-  '';
+  systemd.user.settings.Manager.CPUAffinity = "0-7";
 }
