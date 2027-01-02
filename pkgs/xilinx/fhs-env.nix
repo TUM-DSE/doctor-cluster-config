@@ -47,7 +47,6 @@ buildFHSEnv {
       fontconfig
       glib
       libxcrypt-legacy
-      gtk2
       gtk3
       cmake
       gnumake

@@ -18,7 +18,6 @@
     freetype
     gdk-pixbuf
     glib
-    gtk2
     gtk3
     icu
     libGL
