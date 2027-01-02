@@ -68,7 +68,7 @@ let
       "modules/monitoring/secrets.yml$" = [ "doctor" ];
       "modules/litellm/secrets.yml$" = [ "jack" ];
       "modules/llm-keys/secrets.yml$" = [ "doctor" "jack" ];
-      "modules/vllm-secrets.yml$" = [ "jack" "jamie" "steve" ];
+      "modules/vllm-secrets.yml$" = [ "jack" "jamie" "polly" "steve" ];
 
       "modules/users/xrdp-passwords.yml$" = [
         "amy"
