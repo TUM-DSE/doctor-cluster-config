@@ -1,8 +1,14 @@
 # From the self-service page to a fake vLLM.
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 let
+  backends = {
+    steve = "127.0.0.2";
+    jamie = "127.0.0.3";
+    jack = "127.0.0.4";
+  };
   fakeVllm = pkgs.writers.writePython3 "fake-vllm" { doCheck = false; } ''
     import json
+    import sys
     from http.server import BaseHTTPRequestHandler, HTTPServer
 
 
@@ -24,7 +30,7 @@ let
             self.wfile.write(body)
 
 
-    HTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+    HTTPServer((sys.argv[1], 8000), Handler).serve_forever()
   '';
 in
 {
@@ -39,15 +45,16 @@ in
     virtualisation.memorySize = 4096;
     virtualisation.cores = 4;
 
-    networking.hosts."127.0.0.1" = map (host: "${host}.dos.cit.tum.de") [
-      "steve"
-      "jamie"
-      "jack"
-    ];
-    systemd.services.fake-vllm = {
-      wantedBy = [ "multi-user.target" ];
-      serviceConfig.ExecStart = fakeVllm;
-    };
+    networking.hosts = lib.mapAttrs' (
+      host: ip: lib.nameValuePair ip [ "${host}.dos.cit.tum.de" ]
+    ) backends;
+    systemd.services = lib.mapAttrs' (
+      host: ip:
+      lib.nameValuePair "fake-vllm-${host}" {
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig.ExecStart = "${fakeVllm} ${ip}";
+      }
+    ) backends;
 
     services.litellm.environmentFile = "/etc/litellm.env";
     dse.llmKeys.environmentFile = "/etc/litellm.env";
@@ -77,6 +84,17 @@ in
         ).strip()
 
 
+    def backend():
+        headers = machine.succeed(
+            "curl -s --fail-with-body -o /dev/null -D - http://127.0.0.1:4000/v1/chat/completions"
+            " -H 'Authorization: Bearer sk-k9-0123456789' -H 'Content-Type: application/json'"
+            """ -d '{"model": "qwen", "messages": [{"role": "user", "content": "ping"}]}'"""
+        )
+        match = re.search(r"x-litellm-model-api-base: http://(\w+)\.", headers)
+        assert match, headers
+        return match.group(1)
+
+
     def page(args, user="alice"):
         return machine.succeed(
             f"curl -s --fail-with-body http://127.0.0.1:4001{args} -H 'Remote-User: {user}'"
@@ -92,6 +110,17 @@ in
 
     with subtest("K-9's key works"):
         assert chat("sk-k9-0123456789") == "200", chat("sk-k9-0123456789")
+
+    with subtest("jack only serves while the H200s are down"):
+        machine.succeed("systemctl stop fake-vllm-jamie.service")
+        used = {backend() for _ in range(10)}
+        assert used == {"steve"}, used
+        machine.succeed("systemctl stop fake-vllm-steve.service")
+        used = {backend() for _ in range(10)}
+        assert used == {"jack"}, used
+        machine.succeed("systemctl start fake-vllm-steve.service")
+        with machine.nested("waiting for steve to take over again"):
+            retry(lambda _: backend() == "steve", timeout_seconds=150)
 
     with subtest("a self-made key works until it is revoked"):
         created = page("/create -d name=laptop")

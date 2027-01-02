@@ -8,12 +8,12 @@ let
   cfg = config.services.litellm;
   # Every host listed here has to import ../vllm.nix. Hosts whose vLLM is stopped
   # can stay in the list: LiteLLM retries elsewhere and puts them on cooldown.
-  # least-busy resolves ties in list order, so put the fastest GPU first.
-  backends = [
-    "steve"
-    "jamie"
-    "jack"
-  ];
+  # Only the lowest order that is up gets requests.
+  backends = {
+    steve = 1;
+    jamie = 1;
+    jack = 2; # A40, queues at 8 requests
+  };
   models = [
     "qwen4-35b-a3b"
     "qwen"
@@ -38,12 +38,13 @@ in
     settings = {
       model_list = lib.concatMap (
         model:
-        map (host: {
+        lib.mapAttrsToList (host: order: {
           model_name = model;
           litellm_params = {
             model = "hosted_vllm/${model}";
             api_base = "http://${host}.dos.cit.tum.de:8000/v1";
             api_key = "os.environ/VLLM_API_KEY";
+            inherit order;
           };
         }) backends
       ) models;
