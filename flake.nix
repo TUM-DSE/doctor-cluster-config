@@ -31,7 +31,6 @@
 
     niks3.url = "github:Mic92/niks3";
     niks3.inputs.nixpkgs.follows = "nixpkgs";
-    niks3.inputs.treefmt-nix.follows = "treefmt-nix";
 
     nix-grpc-store.url = "github:Mic92/nix-grpc-store";
     nix-grpc-store.inputs.nixpkgs.follows = "nixpkgs";
@@ -62,14 +61,10 @@
     kartei.inputs.nixpkgs.follows = "nixpkgs";
     kartei.inputs.tincr.follows = "tincr";
     kartei.inputs.crane.follows = "crane";
-    kartei.inputs.fenix.follows = "hosthog/fenix";
-    kartei.inputs.treefmt-nix.follows = "treefmt-nix";
 
     tincr.url = "github:Mic92/tincr";
     tincr.inputs.nixpkgs.follows = "nixpkgs";
-    tincr.inputs.treefmt-nix.follows = "treefmt-nix";
     tincr.inputs.crane.follows = "crane";
-    tincr.inputs.fenix.follows = "hosthog/fenix";
 
     flakelet.url = "github:Mic92/flakelet";
     flakelet.inputs.nixpkgs.follows = "nixpkgs";
@@ -84,7 +79,6 @@
 
     hosthog.url = "github:TUM-DSE/hosthog";
     hosthog.inputs.nixpkgs.follows = "nixpkgs";
-    hosthog.inputs.flake-parts.follows = "flake-parts";
 
     zfs-dedup.url = "github:Mic92/zfs-dedup";
     zfs-dedup.inputs.nixpkgs.follows = "nixpkgs";

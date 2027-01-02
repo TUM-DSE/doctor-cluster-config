@@ -6,7 +6,7 @@
 }:
 {
   programs.bcc.enable = !pkgs.stdenv.hostPlatform.isRiscV;
-  programs.sysdig.enable = !pkgs.stdenv.isAarch64 && !pkgs.stdenv.hostPlatform.isRiscV;
+  programs.sysdig.enable = !pkgs.stdenv.hostPlatform.isAarch64 && !pkgs.stdenv.hostPlatform.isRiscV;
 
   # allow perf as user
   boot.kernel.sysctl."kernel.perf_event_paranoid" = -1;

@@ -64,7 +64,7 @@
           nix-fast-build = inputs'.nix-fast-build.packages.default;
           pluginDispatcher = inputs'.nix-grpc-store.packages.plugin-dispatcher;
         };
-      } // lib.optionalAttrs pkgs.stdenv.isLinux {
+      } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
         netboot = pkgs.symlinkJoin {
           name = "netboot";
           paths = with self.nixosConfigurations."netboot-installer-${system}".config.system.build; [

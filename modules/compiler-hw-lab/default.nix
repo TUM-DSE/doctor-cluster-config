@@ -38,8 +38,8 @@
     enable = true;
     dockerCompat = true;
   };
-  virtualisation.containers.storage.settings.storage = {
-    driver = "overlay";
+  virtualisation.containers.storage.settings.storage.driver = "overlay";
+  virtualisation.containers.storage.rootful.settings.storage = {
     graphroot = "/var/lib/containers/storage";
     runroot = "/run/containers/storage";
   };

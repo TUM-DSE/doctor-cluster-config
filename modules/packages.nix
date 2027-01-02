@@ -51,7 +51,7 @@
       # cluster management
       (lib.mkIf (
         !stdenv.hostPlatform.isRiscV
-      ) inputs.hosthog.packages.${stdenv.hostPlatform.system}.default) # fenix doesnt work on riscv
+      ) inputs.hosthog.packages.${stdenv.hostPlatform.system}.default) # its flake has no riscv package
 
       ipmitool
       # tries to default to soft-float due to out-dated cc-rs
