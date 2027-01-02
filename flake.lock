@@ -48,17 +48,17 @@
     "coyote": {
       "flake": false,
       "locked": {
-        "lastModified": 1790075323,
-        "narHash": "sha256-jcll7ZZwYP0z9pCBVORw7XHpBXSoyM6Yrw9Z/eUa+FU=",
-        "owner": "Mic92",
-        "repo": "Coyote",
-        "rev": "64d9203292167a9d06b28c4edb71bd6602571453",
+        "lastModified": 1798879408,
+        "narHash": "sha256-qcPxGOCleelbPCqwhA3qSz0+Oy9Yzod8DGiWXAjX4j0=",
+        "owner": "TUM-DSE",
+        "repo": "coyote",
+        "rev": "03277e90114de0e416ea27c1b0a2e6348be79099",
         "type": "github"
       },
       "original": {
-        "owner": "Mic92",
-        "repo": "Coyote",
-        "rev": "64d9203292167a9d06b28c4edb71bd6602571453",
+        "owner": "TUM-DSE",
+        "ref": "fix/linux-7.4",
+        "repo": "coyote",
         "type": "github"
       }
     },
@@ -229,16 +229,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1794251182,
-        "narHash": "sha256-R2sZBXiOJo3HAnvTiVkbbHDJy//JMlAwUKEiPbfqPXk=",
+        "lastModified": 1798732879,
+        "narHash": "sha256-KfJZkyUMtOu1ktSzQ5/lIkfHbPC+oCgNRpyiIbhRy8c=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "6eb2d33d1d0c95a37ef6443c88e6c1686012ee8b",
+        "rev": "0a8b6a3c81b1f10d5a1647229df97e0fbf57a421",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "ref": "release-26.05",
+        "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
       }
@@ -461,17 +461,14 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1792045067,
-        "narHash": "sha256-cibst+Jhe2dRnPWKLOUVt2Sjua17ayoLGB/wL3C8iCY=",
+        "lastModified": 1796279545,
+        "narHash": "sha256-KapD+CB0ot7jPfP1W6IwdEYjGKacsDql4JA1KuJmvWQ=",
         "owner": "Mic92",
         "repo": "nixbot",
-        "rev": "b1f699803858e42071cffe41f5c3499f02729f07",
+        "rev": "21b4bfd2c669e576d98c4ebe7587671d1c4c59fc",
         "type": "github"
       },
       "original": {
@@ -488,11 +485,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1786862401,
-        "narHash": "sha256-zRPYCn5RJWxr9uyUwNIQjPsTFcIFRwuRnI91dqvGA0k=",
+        "lastModified": 1798761689,
+        "narHash": "sha256-8eDmQyACiHBukyFAvLxDv2Tft/3tlbg97uqkv1PH2D0=",
         "owner": "nix-community",
         "repo": "nixos-apple-silicon",
-        "rev": "53798a0eb0fa4c8cfaeca7bdc5b4ad22ed210c95",
+        "rev": "c74322744e8e291a9c1c38f5046e2aed440e408a",
         "type": "github"
       },
       "original": {
@@ -578,16 +575,16 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1798444909,
-        "narHash": "sha256-n0OfnOjlJO1VkKT4dc1nHlzcTBUNK7sHCV8xlTH9thU=",
-        "ref": "nixos-26.05-backports",
-        "rev": "9cbe23d8b165b1ad0294d83ef2fa5fa2bc610923",
+        "lastModified": 1798878603,
+        "narHash": "sha256-AW5yytVB/0RBw3Jqp+BgcFcgcqWIht5DeIaLkrJ5iiM=",
+        "ref": "nixos-26.11-backports",
+        "rev": "192f816ac2d7d81fb65424a00bdad29617e67a43",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/TUM-DSE/nixpkgs.git"
       },
       "original": {
-        "ref": "nixos-26.05-backports",
+        "ref": "nixos-26.11-backports",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/TUM-DSE/nixpkgs.git"

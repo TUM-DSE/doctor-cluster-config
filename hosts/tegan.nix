@@ -17,7 +17,12 @@
   # Force milkv-pioneer kernel over srvos ZFS kernel mixin
   boot.kernelPackages = lib.mkForce (pkgs.linuxPackagesFor (
     pkgs.callPackage "${inputs.nixos-hardware}/milkv/pioneer/linux.nix" {
-      inherit (config.boot) kernelPatches;
+      kernelPatches = config.boot.kernelPatches ++ [
+        {
+          name = "libbpf-no-werror";
+          patch = ../pkgs/kernels/libbpf-no-werror.patch;
+        }
+      ];
       # 6.6.20 vendor kernel predates GCC 14/15: C23-by-default breaks it.
       stdenv = pkgs.gcc13Stdenv;
     }

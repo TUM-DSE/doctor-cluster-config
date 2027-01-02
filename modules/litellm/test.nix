@@ -59,7 +59,7 @@ in
     environment.etc."litellm.env".text = ''
       LITELLM_MASTER_KEY=sk-master
       LITELLM_SALT_KEY=sk-salt
-      LITELLM_K9_KEY=sk-k9
+      LITELLM_K9_KEY=sk-k9-0123456789
       VLLM_API_KEY=sk-vllm
       LLM_KEYS_PROXY_SECRET=proxy-secret
     '';
@@ -91,7 +91,7 @@ in
         assert chat("sk-wrong") in ("400", "401"), chat("sk-wrong")
 
     with subtest("K-9's key works"):
-        assert chat("sk-k9") == "200", chat("sk-k9")
+        assert chat("sk-k9-0123456789") == "200", chat("sk-k9-0123456789")
 
     with subtest("a self-made key works until it is revoked"):
         created = page("/create -d name=laptop")
@@ -116,7 +116,7 @@ in
         machine.succeed("systemctl start llm-keys-block-departed.service")
         assert chat(keys["alice"]) == "200", chat(keys["alice"])
         assert chat(keys["bob"]) in ("401", "403"), chat(keys["bob"])
-        assert chat("sk-k9") == "200", chat("sk-k9")
+        assert chat("sk-k9-0123456789") == "200", chat("sk-k9-0123456789")
 
         machine.succeed("echo > /etc/members")
         machine.fail("systemctl start llm-keys-block-departed.service")
@@ -125,6 +125,6 @@ in
     with subtest("keys survive a restart"):
         machine.succeed("systemctl restart litellm.service")
         machine.wait_for_unit("litellm-k9-key.service", timeout=600)
-        assert chat("sk-k9") == "200", chat("sk-k9")
+        assert chat("sk-k9-0123456789") == "200", chat("sk-k9-0123456789")
   '';
 }

@@ -123,6 +123,10 @@ buildLinux (
 
     kernelPatches = [
       {
+        name = "libbpf-no-werror";
+        patch = ./libbpf-no-werror.patch;
+      }
+      {
         name = "amd_sme-config";
         patch = null;
         extraConfig = ''

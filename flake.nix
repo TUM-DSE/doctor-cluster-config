@@ -9,7 +9,7 @@
   # To update all inputs:
   # $ nix flake update
   inputs = {
-    nixpkgs.url = "git+https://github.com/TUM-DSE/nixpkgs.git?ref=nixos-26.05-backports&shallow=1";
+    nixpkgs.url = "git+https://github.com/TUM-DSE/nixpkgs.git?ref=nixos-26.11-backports&shallow=1";
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
@@ -20,7 +20,7 @@
     nix-index-database.url = "github:Mic92/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     treefmt-nix.url = "github:numtide/treefmt-nix";
@@ -28,7 +28,6 @@
 
     nixbot.url = "github:Mic92/nixbot";
     nixbot.inputs.nixpkgs.follows = "nixpkgs";
-    nixbot.inputs.treefmt-nix.follows = "treefmt-nix";
 
     niks3.url = "github:Mic92/niks3";
     niks3.inputs.nixpkgs.follows = "nixpkgs";
@@ -89,7 +88,6 @@
 
     zfs-dedup.url = "github:Mic92/zfs-dedup";
     zfs-dedup.inputs.nixpkgs.follows = "nixpkgs";
-    zfs-dedup.inputs.treefmt-nix.follows = "treefmt-nix";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
     # needs nixpkgs-unstable
@@ -101,7 +99,7 @@
     flake-registry.url = "github:NixOS/flake-registry";
     flake-registry.flake = false;
 
-    coyote.url = "github:Mic92/Coyote/64d9203292167a9d06b28c4edb71bd6602571453"; # https://github.com/fpgasystems/Coyote/pulls?q=author%3AMic92+driver
+    coyote.url = "github:TUM-DSE/coyote?ref=fix/linux-7.4"; # https://github.com/TUM-DSE/coyote/pull/28
     coyote.flake = false;
   };
 

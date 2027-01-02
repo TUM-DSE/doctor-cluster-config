@@ -192,6 +192,7 @@ in
 
     config = {
       system.stateVersion = "26.05";
+      documentation.doc.enable = false;
 
       users.users.k9 = {
         isSystemUser = true;

@@ -36,6 +36,10 @@ buildLinux (
         rev = "85233a85b67928000afc2e966bab86a8c414f1b4"; # branch rk-6.1-rkr7.2
         hash = "sha256-66758y8xChgCE8TPY6GsLRMpW+J19I5yqJ/0REocSpo=";
       };
+      patches = [
+        ./uapi-u128.patch
+        ./tools-u128.patch
+      ];
       postPatch = ''
         cp ${./linux-rk35xx-vendor.config} arch/arm64/configs/armbian_defconfig
       '';

@@ -78,6 +78,14 @@ let
 
         kernelPatches = [
           {
+            name = "tools-u128";
+            patch = ./tools-u128.patch;
+          }
+          {
+            name = "libbpf-no-werror";
+            patch = ./libbpf-no-werror.patch;
+          }
+          {
             name = "enable morello";
             patch = null;
             extraConfig = ''
