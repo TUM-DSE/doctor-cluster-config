@@ -1,0 +1,19 @@
+Backport the __u128/__s128 typedefs (torvalds/linux 10a47fb673).
+
+The arm64 sigcontext.h of newer kernel headers uses __u128 in host tool
+builds.
+
+--- a/tools/include/linux/types.h
++++ b/tools/include/linux/types.h
+@@ -23,6 +23,11 @@
+ 	__GFP_HIGH
+ } gfp_t;
+ 
++#ifdef __SIZEOF_INT128__
++typedef __signed__ __int128 __s128 __attribute__((aligned(16)));
++typedef unsigned __int128 __u128 __attribute__((aligned(16)));
++#endif
++
+ /*
+  * We define u64 as uint64_t for every architecture
+  * so that we can print it with "%"PRIx64 without getting warnings.

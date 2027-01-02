@@ -1,0 +1,18 @@
+Backport the __u128/__s128 typedefs (torvalds/linux 224d80c584).
+
+The arm64 sigcontext.h of newer kernel headers uses __u128 in host tool
+builds.
+
+--- a/include/uapi/linux/types.h
++++ b/include/uapi/linux/types.h
+@@ -13,6 +13,10 @@
+ 
+ #include <linux/posix_types.h>
+ 
++#ifdef __SIZEOF_INT128__
++typedef __signed__ __int128 __s128 __attribute__((aligned(16)));
++typedef unsigned __int128 __u128 __attribute__((aligned(16)));
++#endif
+ 
+ /*
+  * Below are truly Linux-specific types that should never collide with

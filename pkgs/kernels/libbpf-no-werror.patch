@@ -1,0 +1,9 @@
+glibc 2.44's const-preserving strchr()/strstr() trip libbpf's -Werror.
+
+--- a/tools/lib/bpf/Makefile
++++ b/tools/lib/bpf/Makefile
+@@ -86,3 +86,3 @@
+-override CFLAGS += -Werror -Wall
++override CFLAGS += -Wall
+ override CFLAGS += $(INCLUDES)
+ override CFLAGS += -fvisibility=hidden

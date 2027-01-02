@@ -12,6 +12,13 @@
   boot.initrd.systemd.emergencyAccess = true;
   boot.initrd.availableKernelModules = [ "nvme" "usbhid" "usb_storage" "sdhci_tegra" ];
 
+  # The 5.15 vendor kernel does not build against the 26.11 glibc and headers.
+  boot.kernelPatches = map (patch: { name = baseNameOf patch; inherit patch; }) [
+    ../pkgs/kernels/uapi-u128.patch
+    ../pkgs/kernels/tools-u128.patch
+    ../pkgs/kernels/libbpf-no-werror.patch
+  ];
+
   hardware.nvidia-jetpack.enable = true;
   hardware.nvidia-jetpack.som = "orin-agx";
   hardware.nvidia-jetpack.carrierBoard = "devkit";
