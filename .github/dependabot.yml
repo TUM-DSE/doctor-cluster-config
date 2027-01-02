@@ -6,5 +6,7 @@ updates:
       interval: "weekly"
   - package-ecosystem: "nix"
     directory: "/"
+    # one PR per flake input, the default limit starves most of them
+    open-pull-requests-limit: 25
     schedule:
       interval: "weekly"
