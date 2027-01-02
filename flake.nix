@@ -99,7 +99,7 @@
     flake-registry.url = "github:NixOS/flake-registry";
     flake-registry.flake = false;
 
-    coyote.url = "github:Mic92/Coyote/64d9203292167a9d06b28c4edb71bd6602571453"; # https://github.com/fpgasystems/Coyote/pulls?q=author%3AMic92+driver
+    coyote.url = "github:TUM-DSE/coyote?ref=fix/linux-7.4"; # https://github.com/TUM-DSE/coyote/pull/28
     coyote.flake = false;
   };
 

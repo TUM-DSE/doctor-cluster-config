@@ -48,17 +48,17 @@
     "coyote": {
       "flake": false,
       "locked": {
-        "lastModified": 1790075323,
-        "narHash": "sha256-jcll7ZZwYP0z9pCBVORw7XHpBXSoyM6Yrw9Z/eUa+FU=",
-        "owner": "Mic92",
-        "repo": "Coyote",
-        "rev": "64d9203292167a9d06b28c4edb71bd6602571453",
+        "lastModified": 1798879408,
+        "narHash": "sha256-qcPxGOCleelbPCqwhA3qSz0+Oy9Yzod8DGiWXAjX4j0=",
+        "owner": "TUM-DSE",
+        "repo": "coyote",
+        "rev": "03277e90114de0e416ea27c1b0a2e6348be79099",
         "type": "github"
       },
       "original": {
-        "owner": "Mic92",
-        "repo": "Coyote",
-        "rev": "64d9203292167a9d06b28c4edb71bd6602571453",
+        "owner": "TUM-DSE",
+        "ref": "fix/linux-7.4",
+        "repo": "coyote",
         "type": "github"
       }
     },
