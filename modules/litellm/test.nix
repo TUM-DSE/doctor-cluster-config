@@ -5,6 +5,7 @@ let
     steve = "127.0.0.2";
     jamie = "127.0.0.3";
     jack = "127.0.0.4";
+    polly = "127.0.0.5";
   };
   fakeVllm = pkgs.writers.writePython3 "fake-vllm" { doCheck = false; } ''
     import json
@@ -111,8 +112,8 @@ in
     with subtest("K-9's key works"):
         assert chat("sk-k9-0123456789") == "200", chat("sk-k9-0123456789")
 
-    with subtest("jack only serves while the H200s are down"):
-        machine.succeed("systemctl stop fake-vllm-jamie.service")
+    with subtest("jack only serves while the faster GPUs are down"):
+        machine.succeed("systemctl stop fake-vllm-jamie.service fake-vllm-polly.service")
         used = {backend() for _ in range(10)}
         assert used == {"steve"}, used
         machine.succeed("systemctl stop fake-vllm-steve.service")

@@ -12,6 +12,7 @@ let
   backends = {
     steve = 1;
     jamie = 1;
+    polly = 1;
     jack = 2; # A40, queues at 8 requests
   };
   models = [
@@ -53,8 +54,8 @@ in
         # Keep a conversation on the host that has its prefix in the KV cache.
         optional_pre_call_checks = [ "session_affinity" ];
         # A stopped host fails twice before it goes on cooldown, so allow enough
-        # retries to get past two of them.
-        num_retries = 4;
+        # retries to get past three of them.
+        num_retries = 6;
         allowed_fails = 1;
         cooldown_time = 60;
       };
