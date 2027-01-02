@@ -295,26 +295,19 @@
         "crane": [
           "crane"
         ],
-        "fenix": [
-          "hosthog",
-          "fenix"
-        ],
         "nixpkgs": [
           "nixpkgs"
         ],
         "tincr": [
           "tincr"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1798030758,
-        "narHash": "sha256-e9co8ghKlRecqTDZzQjxw28hEO2SAK50v1nRYupnbeY=",
+        "lastModified": 1798391739,
+        "narHash": "sha256-71aqnoPPn0euAkwl3a34ImUJrJuT8zQpLINFZajzltM=",
         "owner": "krebs",
         "repo": "kartei",
-        "rev": "b503858cf635517ae4358fdaf2d5a787e13e0a11",
+        "rev": "849832c9dceb50916699d3ba31262652e04c7ede",
         "type": "github"
       },
       "original": {
