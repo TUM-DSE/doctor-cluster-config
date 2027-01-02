@@ -7,6 +7,7 @@
     ../modules/dpdk.nix
     ../modules/vllm.nix
     ../modules/k9
+    ../modules/k9/backup.nix
     ../modules/litellm
     ../modules/litellm/k9-key.nix
     ../modules/litellm/secrets.nix

@@ -13,6 +13,7 @@
 
   systemd.services.borgbackup-repo-nfs-share.enable = false;
   systemd.services.borgbackup-repo-nfs-home.enable = false;
+  systemd.services.borgbackup-repo-k9.enable = false;
 
   services.borgbackup.repos = {
     nfs-home = {
@@ -27,6 +28,13 @@
       group = "il1dsenixosbk";
       path = "/mnt/backup/nfs-share";
       authorizedKeys = [ (builtins.readFile ./nfs-share-borgbackup.pub) ];
+    };
+
+    k9 = {
+      user = "il1dsenixosbk";
+      group = "il1dsenixosbk";
+      path = "/mnt/backup/k9";
+      authorizedKeys = [ (builtins.readFile ./k9-borgbackup.pub) ];
     };
   };
 
