@@ -7,7 +7,7 @@ The DSE cluster runs a self-hosted Nix binary cache using [niks3](https://github
 - **Cache URL**: `https://cache.dos.cit.tum.de`
 - **niks3 Server**: `https://niks3.dos.cit.tum.de` (for pushing)
 - **S3 Backend**: `s3.ito.cit.tum.de` (TUM ITO Ceph storage)
-- **Server Host**: astrid (buildbot master)
+- **Server Host**: nixcache
 
 ## Public Key
 
@@ -114,49 +114,16 @@ To enable OIDC for your repository, contact the infrastructure team to add your 
 
 ## Infrastructure Setup
 
-The cache runs on `astrid` (the buildbot master) with the following components:
+The cache runs on `nixcache`, an nspawn container on dosvm4.cit.tum.de:
 
-- **niks3 server** (astrid): Handles uploads, tracks references for GC
-- **PostgreSQL** (astrid): Stores closure metadata for garbage collection
-- **nginx reverse proxy** (doctor): TLS termination with ACME/Let's Encrypt
+- **niks3**: handles uploads and tracks references for garbage collection
+- **PostgreSQL**: stores the closure metadata
+- **nginx**: terminates TLS for `niks3.dos.cit.tum.de` (push) and `cache.dos.cit.tum.de` (read)
 - **S3 storage**: TUM ITO Ceph (`s3.ito.cit.tum.de`, bucket `dos-s3-1`)
 
-Configuration:
-- [`modules/niks3/default.nix`](../modules/niks3/default.nix) - niks3 server on astrid
-- [`modules/niks3/reverse-proxy.nix`](../modules/niks3/reverse-proxy.nix) - nginx on doctor
+Reads go through niks3, which serves narinfos and redirects NAR downloads to S3.
 
-### Architecture
-
-```
-                         Internet
-                            │
-                            ▼
-                    ┌───────────────────┐
-                    │  DNS (TUM)        │
-                    │ cache.dos.cit.tum.de ──┐
-                    │ niks3.dos.cit.tum.de ──┤
-                    └───────────────────┘   │
-                                            ▼
-┌──────────────┐    ┌───────────────────┐   ┌─────────────────┐
-│ niks3 push   │───▶│  doctor (nginx)   │──▶│  astrid (niks3) │
-│ (CI/local)   │    │  TLS termination  │   │  port 5752      │
-└──────────────┘    └───────────────────┘   └────────┬────────┘
-                                                     │
-┌──────────────┐                                     ▼
-│  Nix Clients │                            ┌─────────────────┐
-│  (read)      │───────────────────────────▶│   TUM ITO S3    │
-└──────────────┘                            │ (dos-s3-1)      │
-                                            └─────────────────┘
-```
-
-Writes go through doctor → astrid → S3. Reads can go directly to S3 (once public).
-
-### DNS Requirements
-
-The following DNS records need to be configured in TUM's DNS to point to doctor's external IP:
-
-- `cache.dos.cit.tum.de` → doctor (for cache reads via niks3)
-- `niks3.dos.cit.tum.de` → doctor (for cache writes/push)
+Configuration: [`hosts/nixcache.nix`](../hosts/nixcache.nix) and [`modules/niks3/default.nix`](../modules/niks3/default.nix)
 
 ## Garbage Collection
 
