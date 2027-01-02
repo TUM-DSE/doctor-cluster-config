@@ -697,23 +697,16 @@
         "crane": [
           "crane"
         ],
-        "fenix": [
-          "hosthog",
-          "fenix"
-        ],
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1795428426,
-        "narHash": "sha256-rT+hOB96Fp9ALxIbkfk7rWunAuULPda6aKr9+uGCafA=",
+        "lastModified": 1798405971,
+        "narHash": "sha256-bR5UuGf7b8UMU11HSzkkusaruI6Lmvc6BdUjGwYu0/E=",
         "owner": "Mic92",
         "repo": "tincr",
-        "rev": "457908ae775007e3f26fe5857a6ccab5eb4db2da",
+        "rev": "ed705ea85e9c2136ab372af0754dac9d6c4aff1f",
         "type": "github"
       },
       "original": {
