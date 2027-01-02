@@ -350,17 +350,14 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1795171452,
-        "narHash": "sha256-shQ1apGK+oPUvQhTaMXkTlSKyFWSy34iyisqTqQPvaQ=",
+        "lastModified": 1798533275,
+        "narHash": "sha256-crvYmfXnuXsD6q9HBcihn21DgwlAYSzI+DBa/P3LM50=",
         "owner": "Mic92",
         "repo": "niks3",
-        "rev": "3a0b84e4f909726de179b9f210e1ed1e56767b2e",
+        "rev": "b00774a189717bc82828c7e3074f3687002012ae",
         "type": "github"
       },
       "original": {
