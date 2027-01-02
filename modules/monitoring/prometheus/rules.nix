@@ -4,6 +4,7 @@
     ruleGroups.srvosAlerts.alertRules =
       (lib.genAttrs
         [
+          "borgbackup-job-k9.service"
           "borgbackup-job-nfs-home.service"
           "borgbackup-job-nfs-share.service"
         ]

@@ -13,6 +13,8 @@ k9-slack-bot-token: ENC[AES256_GCM,data:vVFEF5ET/9J7TEa0T1+lQ+6Zk7ceew+2iofOE9ix
 k9-grafana-token: ENC[AES256_GCM,data:G87OHFq5Z80+qpAAYab8JVZbOw1Dx40muMJAT8kE3+753dZx3OCC1oG6pDOBvA==,iv:iJTWQSam80QHooX9l05Fuh3EBX7PuvnvlxwBQdsOOHc=,tag:iBfPCHWLmwlgcbsONTt0xg==,type:str]
 k9-nixbot-token: ENC[AES256_GCM,data:3uuEjYGamKaWtE84BQRHDvW/LczonYzpfP1poVmw2kuoUNxFdlTf9jVdma14Sa/r,iv:NpDmtTUylRGVcMb8ykYV9OWxPghruaz79XBM4hSqV4s=,tag:lInv3QNbW6fWq6Y/U9wzTg==,type:str]
 k9-webhook-secret: ENC[AES256_GCM,data:nUGUPIUaMijrvCt8nMPyRxj2d6PBNOtdN147PxFPSpuJpi9YZXkShKFmGdluXcLOeQRZqcAmY8w+SSDhWTRmyA==,iv:m37NsroBGDn/m90aug7h8+ZtMOmuYtlMHWQLUEtszPk=,tag:cKSxxH9cJyo5rFQLUks6hQ==,type:str]
+k9-borgbackup-ssh: ENC[AES256_GCM,data:Lg+/G2I0Isdhl5cJ797uRtpq55ru6LXKkwXZ4lF8zfdHZDCAhziyKsGlYVCYiBsdVm92weZCr1LhQSWAb4jFHipL1jhnHBa9nV2UZgMfCX37uUTaTeVjclb3hO/DrY5Fpa6MU9kHO3ypTFDUltgWhj11BdMmpkgaTMSfxAmaelYKvC8dWIGbgFVkDmu4WzZNN02K4r8MqKgS3SwMRasQ/uEzgKIbJpou7Fo+NYRJ5AOkzMyEQOFqw61Q92yM/1vVCk4khhcwR2I7vQnQkjlf6lh8ZdXOljh91L8D/itLJ7ngDUkiIKdmq3ifPrX9D7ojHBgEy2QOxhhZIHWzRQa4uLVIrN17gI++WVKNnOeTLqbifTbrYbWE/0sF/1nVQhsichB4ONQL3dDQFR1wcyFkvrZY+ZHnnehvv+XKZmmjSfs0OtMlc6iGJPMDrIgCKf4+xS8Z4cl+Iglqx9AX1HgsdoputWe8cJket/gmStppCgnGHRwItLjCjDoA1RLmaId5tgTYd6FWHD3m8cnM9+Pt,iv:cyG+50IK+qc/y0itWnRJqzs6LknreBzFghRnlpJp3xU=,tag:gY1PuRKlxVAfdI0CNA+Wqg==,type:str]
+k9-borgbackup-password: ENC[AES256_GCM,data:KQMqJwOaKvN8jAgXKstnLUZBfZrS9+K9IbMRv6U0It7TdJgo/lJ3kWyGHbo=,iv:kI5Oqw0EagV0dr+ruMHErgDNr5RjQ6J9Wre6MlbU7yY=,tag:HA4ygmUhtgwiI48tjGVxqg==,type:str]
 sops:
     age:
         - enc: |
@@ -235,7 +237,7 @@ sops:
             nGLHaNPU2AdErFKO/SVY3+vobvopIZ0cfhwtn7I24NTaWRXCcUFcZA==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1qyhuqhu74g2nu7faydytlc3dw5lz2s3s4ddu8w3rjmv08mc6vdsq37cksf
-    lastmodified: "2026-12-19T05:10:13Z"
-    mac: ENC[AES256_GCM,data:DROfHTsR7PxUgh0TgtZdplPYUPxHR+qR9lhctjiuUdikyWIrUg/RxS8v+y8MAnckAHwoVgGzwWsGVgoAykIvgHbwlC613w3WYOt/Y7jwsqv5sVqIV1anNgfv1jiR7WfGImj33mE0Fivdal/+D3bn07AxcamECBdVSPKqM67N6sg=,iv:H+FzWaCtj2pUhNxxwjIXRecs1ASuaQK9VfvGmp8294U=,tag:0wu+l37vq2JSk9ps4lwVmw==,type:str]
+    lastmodified: "2027-01-02T10:58:15Z"
+    mac: ENC[AES256_GCM,data:Ps1U4gZYysJ1w0EWnKimkXnP63V/3PvGNoqGA27U+mg9/kY7/YtsngwH3WvA9cDHrwKVMqWrxwKRxg753fqo+IO3tS1nGAoqmEFc0kAVIdwSg6zk3e+PATgyLqeDNZD3qtquoyPuHKXKABLPaIcWW62emfi1S1s0uLNgkiu5R/w=,iv:/uEah6zenZtn9XhWcUYWNX3J+pUK+qAwFl8gAWBK0jo=,tag:2tccJ0ahjIXcRD2n16Zl8Q==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.11.0
